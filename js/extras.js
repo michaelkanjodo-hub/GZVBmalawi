@@ -17,7 +17,7 @@ const EXTRAS = {
     { title: 'Locker', href: 'locker.html', keys: 'coach strategy feedback roster' }
   ],
   faqs: [
-    { q: 'Who can join Gen Z Volleyball Malawi?', a: 'Players under 25. You must be 13+ to register, and 18+ (or have a guardian) to sign the waiver.' },
+    { q: 'Who can join Volleyball Yanthu?', a: 'Players under 25. You must be 13+ to register, and 18+ (or have a guardian) to sign the waiver.' },
     { q: 'How do I watch a live stream?', a: 'Open Live, or tap a Watch link someone shared. Camera streams use a direct watch link — no codes to copy.' },
     { q: 'How do I book a match?', a: 'Log in, go to Matches, tap Book a Match, pick your team, venue and time.' },
     { q: 'Is my data private?', a: 'Profile photos and scores stay in your browser unless league sync is configured by an admin. Medical forms are only for coaches.' },
@@ -319,7 +319,7 @@ const EXTRAS = {
       e.preventDefault();
       const fd = new FormData(e.target);
       const body = encodeURIComponent(`${fd.get('msg')}\n\nFrom: ${fd.get('name')} <${fd.get('email')}>`);
-      location.href = `mailto:Michaelkanjodo@gmail.com?subject=${encodeURIComponent('GZVM contact')}&body=${body}`;
+      location.href = `mailto:Michaelkanjodo@gmail.com?subject=${encodeURIComponent('VY contact')}&body=${body}`;
       this.showSuccess(e.target, 'Ready to send', 'Your email app should open. We usually reply within 2 days.');
     });
   },

@@ -1,0 +1,51 @@
+# Gen Z Volleyball Malawi
+
+> The official website for Gen Z Volleyball Malawi - an under-25 volleyball community in Malawi. Train, play, and rise together.
+
+## Overview
+
+Gen Z Volleyball Malawi (GZVM) is a community platform for young volleyball players in Malawi. The website provides tools for player registration, team management, live streaming, match scheduling, leaderboards, and community engagement.
+
+## Key Features
+
+- **Player Registration**: Sign up with photos, skill ratings, medical info, and waivers
+- **Team Management**: Create teams, add members, manage rosters
+- **Live Streaming**: Camera-based peer-to-peer streaming with shareable watch links
+- **Video Upload**: Upload and watch community volleyball videos
+- **Match Booking**: Schedule matches and practice sessions
+- **Leaderboard**: Track player stats and rankings
+- **Donations**: Support the community with financial contributions
+- **Real-time Sync**: All data syncs across devices via Supabase
+- **Coach Locker Room**: Password-protected area for strategy and feedback
+
+## Pages
+
+- `/` - Home page with countdown, score pad, highlights reel
+- `/training.html` - Training tips and skill development
+- `/live.html` - Live streaming and highlights
+- `/videos.html` - Community video uploads
+- `/teams.html` - Team directory
+- `/leaderboard.html` - Player rankings
+- `/matches.html` - Match scheduling
+- `/register.html` - Player and team registration
+- `/donate.html` - Donation support
+- `/login.html` - User authentication
+- `/locker.html` - Coach resources
+
+## Technical Stack
+
+- **Frontend**: Vanilla HTML, CSS, JavaScript (no build step)
+- **Backend**: Supabase for real-time database and storage
+- **Streaming**: PeerJS for WebRTC peer-to-peer connections
+- **Hosting**: GitHub Pages
+- **Fonts**: Bebas Neue (display), Inter (body)
+
+## Contact
+
+- **Phone**: 0993139028
+- **Email**: Michaelkanjodo@gmail.com
+- **Location**: Blantyre, Malawi
+
+## Domain
+
+Primary domain: michaelkanjodo-hub.github.io/GZVBmalawi

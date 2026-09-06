@@ -1,26 +1,28 @@
 /* =========================================================
-   Gen Z Volleyball Malawi — Core App Logic
+   Volleyball Yanthu — Core App Logic
    Storage layer + utilities + shared UI
    ========================================================= */
 
 const APP = {
-  name: 'Gen Z Volleyball Malawi',
-  short: 'GZVM',
-  storageKey: 'gzvm_data_v2',
+  name: 'Volleyball Yanthu',
+  short: 'VY',
+  storageKey: 'vy_data_v2',
 
   // ---------- DATA LAYER ----------
   data: {
-    users: [],          // {id, name, email, role, passwordHash}
-    players: [],        // {id, name, team, position, age, stats:{serve,spike,set,block,pass,dig}, photo, dob, contact, medical, waiver}
-    teams: [],          // {id, name, city, coach, contact, members[]}
-    matches: [],        // {id, homeTeam, awayTeam, date, venue, status, score:{home,away}, sets:[[h,a],...]}
-    bookings: [],       // {id, teamId, type:'match'|'practice', opponent, date, venue, status}
-    highlights: [],     // {id, title, player, team, date, thumb, videoUrl, views}
-    donations: [],      // {id, name, amount, message, date}
-    chat: [],           // {id, user, text, time}
-    feedback: [],       // {id, coach, player, videoTitle, text, date}
-    strategy: [],       // {id, coach, title, description, videoUrl, date}
+    users: [],
+    players: [],
+    teams: [],
+    matches: [],
+    bookings: [],
+    highlights: [],
+    donations: [],
+    chat: [],
+    feedback: [],
+    strategy: [],
     notifications: [],
+    liveRooms: [],
+    videos: [],
     scorePad: { home: 0, away: 0, sets: [] }
   },
 
@@ -39,11 +41,9 @@ const APP = {
     catch (e) { console.warn('Storage save failed', e); }
   },
 
-  // ---------- HELPERS ----------
   uid() { return 'id_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8); },
 
   hash(s) {
-    // simple non-cryptographic hash for demo passwords only
     let h = 0;
     for (let i = 0; i < s.length; i++) { h = (h << 5) - h + s.charCodeAt(i); h |= 0; }
     return 'h_' + Math.abs(h);
@@ -71,9 +71,8 @@ const APP = {
     return { d, h, m, s, total: diff };
   },
 
-  // ---------- AUTH ----------
   currentUser() {
-    const id = sessionStorage.getItem('gzvm_user');
+    const id = sessionStorage.getItem('vy_user');
     return this.data.users.find(u => u.id === id) || null;
   },
 
@@ -81,11 +80,11 @@ const APP = {
     const u = this.data.users.find(x => x.email.toLowerCase() === email.toLowerCase());
     if (!u) throw new Error('No account with that email');
     if (u.passwordHash !== this.hash(password)) throw new Error('Wrong password');
-    sessionStorage.setItem('gzvm_user', u.id);
+    sessionStorage.setItem('vy_user', u.id);
     return u;
   },
 
-  logout() { sessionStorage.removeItem('gzvm_user'); },
+  logout() { sessionStorage.removeItem('vy_user'); },
 
   register({ name, email, password, role }) {
     if (this.data.users.some(u => u.email.toLowerCase() === email.toLowerCase()))
@@ -98,11 +97,10 @@ const APP = {
     };
     this.data.users.push(user);
     this.save();
-    sessionStorage.setItem('gzvm_user', user.id);
+    sessionStorage.setItem('vy_user', user.id);
     return user;
   },
 
-  // ---------- UI HELPERS ----------
   toast(message, type = 'info') {
     let stack = document.querySelector('.toast-stack');
     if (!stack) {
@@ -122,7 +120,6 @@ const APP = {
     }, 3500);
   },
 
-  // ---------- NAVBAR ----------
   renderNavbar() {
     const nav = document.querySelector('.nav');
     if (!nav) return;
@@ -143,13 +140,14 @@ const APP = {
     nav.innerHTML = `
       <div class="container nav-inner">
         <a class="brand" href="index.html">
-          <div class="logo">🏐</div>
+          <img src="logo.jpg" alt="Volleyball Yanthu logo" class="brand-logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
+          <div class="logo" style="display:none;">🏐</div>
           <div>
-            GEN Z <span class="gradient-text">VOLLEYBALL</span>
+            VOLLEYBALL <span class="gradient-text">YANTHU</span>
             <small>MALAWI</small>
           </div>
         </a>
-        <button class="nav-toggle" aria-label="menu">☰</button>
+        <button class="nav-toggle" aria-label="Open menu">☰</button>
         <ul class="nav-links">
           ${links.map(l => `<li><a href="${l.href}" class="${currentPage === l.href ? 'active' : ''}">${l.label}</a></li>`).join('')}
           ${user
@@ -157,11 +155,6 @@ const APP = {
                <li><a href="#" id="logout-btn">Logout</a></li>`
             : `<li><a href="login.html" class="${currentPage === 'login.html' ? 'active' : ''}">Login</a></li>`
           }
-          <li title="${syncOn ? 'Cross-device sync active' : 'Click to enable cross-device sync'}" style="display:flex; align-items:center; padding:0 0.5rem;">
-            <a href="sync-setup.html" style="font-size:0.7rem; font-weight:700; padding:0.2rem 0.6rem; border-radius:999px; background:${syncOn ? 'rgba(25,210,124,0.2)' : 'rgba(255,59,107,0.2)'}; color:${syncOn ? 'var(--c-success)' : 'var(--c-primary)'}; text-decoration:none;">
-              ${syncOn ? '● SYNC' : '⚡ ENABLE SYNC'}
-            </a>
-          </li>
         </ul>
       </div>
     `;
@@ -172,7 +165,6 @@ const APP = {
     if (lo) lo.addEventListener('click', e => { e.preventDefault(); this.logout(); this.toast('Logged out', 'success'); setTimeout(() => location.href = 'index.html', 500); });
   },
 
-  // ---------- FOOTER ----------
   renderFooter() {
     const f = document.querySelector('.footer');
     if (!f) return;
@@ -225,13 +217,11 @@ const APP = {
     `;
   },
 
-  // ---------- 3D BG ----------
   renderBackground() {
     if (document.querySelector('.scene-3d')) return;
     const scene = document.createElement('div');
     scene.className = 'scene-3d';
     document.body.prepend(scene);
-    // Add 1-2 floating balls
     if (window.innerWidth > 600) {
       const ball = document.createElement('div');
       ball.className = 'ball-3d';
@@ -239,7 +229,6 @@ const APP = {
     }
   },
 
-  // ---------- TICKER ----------
   renderTicker(containerSel = '.ticker-track') {
     const el = document.querySelector(containerSel);
     if (!el) return;
@@ -251,13 +240,12 @@ const APP = {
       items.push(`<span class="${cls}">🏐 ${m.homeTeam} ${m.score.home} - ${m.score.away} ${m.awayTeam} → ${winner} wins!</span>`);
     });
     if (items.length === 0) {
-      el.innerHTML = '<span>🏐 No matches played yet — register a team to get the first result on the board!</span><span>🏐 No matches played yet — register a team to get the first result on the board!</span>';
+      el.innerHTML = '<span>🏐 Welcome to Volleyball Yanthu — register a team to get results on the board!</span><span>🏐 Welcome to Volleyball Yanthu — register a team to get results on the board!</span>';
     } else {
-      el.innerHTML = items.join('') + items.join(''); // duplicate for seamless loop
+      el.innerHTML = items.join('') + items.join('');
     }
   },
 
-  // ---------- CHAT ----------
   initChat() {
     const fab = document.createElement('button');
     fab.className = 'chat-fab';
@@ -306,8 +294,8 @@ const APP = {
     form.addEventListener('submit', e => {
       e.preventDefault();
       const me = this.currentUser();
-      const name = me ? me.name : (localStorage.getItem('gzvm_chat_name') || ('Guest_' + Math.floor(Math.random() * 999)));
-      if (!me) localStorage.setItem('gzvm_chat_name', name);
+      const name = me ? me.name : (localStorage.getItem('vy_chat_name') || ('Guest_' + Math.floor(Math.random() * 999)));
+      if (!me) localStorage.setItem('vy_chat_name', name);
       const text = input.value.trim();
       if (!text) return;
       this.data.chat.push({ id: this.uid(), userId: me?.id, user: name, text, time: Date.now() });
@@ -322,7 +310,6 @@ const APP = {
     return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   },
 
-  // ---------- 3D TILT EFFECT ----------
   attachTilt(selector = '.card-3d') {
     document.querySelectorAll(selector).forEach(card => {
       card.addEventListener('mousemove', e => {
@@ -341,7 +328,6 @@ const APP = {
     });
   },
 
-  // ---------- INIT ----------
   async init() {
     if (this.__booted) return;
     this.__booted = true;
@@ -354,71 +340,21 @@ const APP = {
     if (window.SYNC) {
       await SYNC.init();
       SYNC.installSaveHook();
-      // Listen for remote changes and re-render whatever is on screen
       window.addEventListener('gzvm:sync', () => {
-        // Re-render ticker (scores change)
         this.renderTicker();
-        // Custom event for pages to re-render their specific UI
         window.dispatchEvent(new CustomEvent('gzvm:refresh'));
       });
-      // Navbar sync badge may change after SYNC connects
       this.renderNavbar();
     }
   },
 
-  // ---------- PUBLIC HIGHLIGHTS POOL ----------
-  // Curated set of well-known public volleyball highlight videos on YouTube.
-  // Used by the Live page and the Home page when no real match is live.
-  // All videos are embeddable and free to share. You can edit this list anytime.
   publicHighlights: [
-    {
-      id: 'ph1',
-      title: 'Best Volleyball Spikes 2024',
-      channel: 'Sports Arena',
-      videoId: 'k3hAkv3Gf50',
-      category: 'spikes',
-      duration: '8:12'
-    },
-    {
-      id: 'ph2',
-      title: 'Incredible Volleyball Saves',
-      channel: 'Volley Highlights',
-      videoId: 'F6W-b3iAIkM',
-      category: 'saves',
-      duration: '6:45'
-    },
-    {
-      id: 'ph3',
-      title: 'Top 10 Volleyball Serves',
-      channel: 'Volleyball World',
-      videoId: 'l1cD9LMbcwE',
-      category: 'serves',
-      duration: '5:20'
-    },
-    {
-      id: 'ph4',
-      title: 'Monster Blocks Compilation',
-      channel: 'Block Party',
-      videoId: 'A8A5QxqDYzw',
-      category: 'blocks',
-      duration: '7:33'
-    },
-    {
-      id: 'ph5',
-      title: 'Volleyball Setting Masterclass',
-      channel: 'Coach Insights',
-      videoId: 'jS4nD5b3GCA',
-      category: 'sets',
-      duration: '9:15'
-    },
-    {
-      id: 'ph6',
-      title: 'African Volleyball Championship Highlights',
-      channel: 'CAVB',
-      videoId: 'M7lc1UVf-VE',
-      category: 'matches',
-      duration: '10:48'
-    }
+    { id: 'ph1', title: 'Best Volleyball Spikes 2024', channel: 'Sports Arena', videoId: 'k3hAkv3Gf50', category: 'spikes', duration: '8:12' },
+    { id: 'ph2', title: 'Incredible Volleyball Saves', channel: 'Volley Highlights', videoId: 'F6W-b3iAIkM', category: 'saves', duration: '6:45' },
+    { id: 'ph3', title: 'Top 10 Volleyball Serves', channel: 'Volleyball World', videoId: 'l1cD9LMbcwE', category: 'serves', duration: '5:20' },
+    { id: 'ph4', title: 'Monster Blocks Compilation', channel: 'Block Party', videoId: 'A8A5QxqDYzw', category: 'blocks', duration: '7:33' },
+    { id: 'ph5', title: 'Volleyball Setting Masterclass', channel: 'Coach Insights', videoId: 'jS4nD5b3GCA', category: 'sets', duration: '9:15' },
+    { id: 'ph6', title: 'African Volleyball Championship Highlights', channel: 'CAVB', videoId: 'M7lc1UVf-VE', category: 'matches', duration: '10:48' }
   ],
 
   embedUrl(videoId) {
@@ -430,12 +366,9 @@ const APP = {
   }
 };
 
-// Load persisted data immediately so inline page scripts have it
-// (APP.init() is deferred to DOMContentLoaded for navbar/footer).
 APP.load();
 window.APP = APP;
 
-// Boot UI after the rest of the page scripts (LIVE / SYNC) have executed
 (function () {
   const start = () => { APP.init(); };
   if (document.readyState === 'loading') {
@@ -444,4 +377,3 @@ window.APP = APP;
     start();
   }
 })();
-

@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gen Z Volleyball Malawi — Train. Play. Rise.</title>
-<meta name="description" content="Gen Z Volleyball Malawi — the home of under-25 volleyball in Malawi. Training, live streams, registration, leaderboard, and more.">
+<title>Volleyball Yanthu — Train. Play. Rise.</title>
+<meta name="description" content="Volleyball Yanthu — the home of under-25 volleyball in Malawi. Training, live streams, registration, leaderboard, and more.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -242,7 +242,7 @@ tbody tr:hover{background:rgba(255,59,107,.08)}
    APP — storage, auth, navbar, footer, chat, ticker
    ========================================================= */
 const APP = {
-  name: 'Gen Z Volleyball Malawi', short: 'GZVM', storageKey: 'gzvm_data_v3',
+  name: 'Volleyball Yanthu', short: 'VY', storageKey: 'gzvm_data_v3',
   data: { users:[], players:[], teams:[], matches:[], bookings:[], highlights:[], donations:[], chat:[], feedback:[], strategy:[], notifications:[] },
   load() { try { const r = localStorage.getItem(this.storageKey); if (r) this.data = { ...this.data, ...JSON.parse(r) }; } catch(e){} },
   save() { try { localStorage.setItem(this.storageKey, JSON.stringify(this.data)); } catch(e){} },
@@ -413,7 +413,7 @@ const LIVE = {
         <button class="btn btn-primary" id="start-external">🚀 Go Live</button>
       </div>
       <div style="margin-top:1.5rem;padding-top:1rem;border-top:1px solid rgba(255,255,255,.1)">
-        <h4>📡 Currently Live on GZVM</h4>
+        <h4>📡 Currently Live on VY</h4>
         <div id="active-rooms"></div>
         <p id="no-rooms" class="text-center muted" style="font-size:.9rem;padding:1rem">No active streams right now. Be the first to go live!</p>
       </div>
@@ -438,7 +438,7 @@ const LIVE = {
   },
   endBroadcast() { if (this.currentRoom) { this.endRoom(this.currentRoom.id); this.currentRoom = null; } this.cleanup(); this.state = 'idle'; const fab = document.getElementById('live-fab'); if (fab) fab.classList.remove('active'); APP.toast('Stream ended', 'info'); },
   cleanup() { this.stopCamera(); },
-  renderActiveRooms() { const wrap = document.getElementById('active-rooms'); const empty = document.getElementById('no-rooms'); if (!wrap) return; const active = this.getActiveRooms(); if (!active.length) { wrap.innerHTML = ''; if (empty) empty.style.display = 'block'; return; } if (empty) empty.style.display = 'none'; wrap.innerHTML = active.map(r => `<div class="live-room-card"><div class="live-pill"><span class="live-dot"></span> LIVE</div><h4>${APP.escapeHtml(r.title)}</h4><p class="muted" style="font-size:.85rem">🎤 ${APP.escapeHtml(r.host)} • ${APP.escapeHtml(r.type === 'external' ? r.service : 'P2P')} • Started ${APP.fmtDate(r.startedAt)} ${APP.fmtTime(r.startedAt)}</p><div style="display:flex;gap:.4rem;margin-top:.6rem;flex-wrap:wrap"><a href="#live?room=${r.id}" class="btn btn-primary btn-sm">▶ Watch</a>${r.type === 'p2p' ? `<button class="btn btn-ghost btn-sm" onclick="navigator.clipboard.writeText('${APP.escapeHtml(r.title)} on GZVM').then(()=>APP.toast('Copied','success'))">📋 Share</button>` : ''}${this.currentRoom && this.currentRoom.id === r.id ? `<button class="btn btn-ghost btn-sm" onclick="LIVE.endBroadcast()">⏹ End</button>` : ''}</div></div>`).join(''); }
+  renderActiveRooms() { const wrap = document.getElementById('active-rooms'); const empty = document.getElementById('no-rooms'); if (!wrap) return; const active = this.getActiveRooms(); if (!active.length) { wrap.innerHTML = ''; if (empty) empty.style.display = 'block'; return; } if (empty) empty.style.display = 'none'; wrap.innerHTML = active.map(r => `<div class="live-room-card"><div class="live-pill"><span class="live-dot"></span> LIVE</div><h4>${APP.escapeHtml(r.title)}</h4><p class="muted" style="font-size:.85rem">🎤 ${APP.escapeHtml(r.host)} • ${APP.escapeHtml(r.type === 'external' ? r.service : 'P2P')} • Started ${APP.fmtDate(r.startedAt)} ${APP.fmtTime(r.startedAt)}</p><div style="display:flex;gap:.4rem;margin-top:.6rem;flex-wrap:wrap"><a href="#live?room=${r.id}" class="btn btn-primary btn-sm">▶ Watch</a>${r.type === 'p2p' ? `<button class="btn btn-ghost btn-sm" onclick="navigator.clipboard.writeText('${APP.escapeHtml(r.title)} on VY').then(()=>APP.toast('Copied','success'))">📋 Share</button>` : ''}${this.currentRoom && this.currentRoom.id === r.id ? `<button class="btn btn-ghost btn-sm" onclick="LIVE.endBroadcast()">⏹ End</button>` : ''}</div></div>`).join(''); }
 };
 
 /* =========================================================
@@ -484,7 +484,7 @@ function renderHome() {
     <section class="hero"><div class="container">
       <span class="tag tag-pink">🏐 Under-25 Volleyball Community</span>
       <h1>Train Hard.<br>Play <span class="gradient-text">Louder.</span><br>Rise Together.</h1>
-      <p>The official home of Gen Z Volleyball Malawi. Register, train, stream live, and chase your dream of representing the nation — all in one place.</p>
+      <p>The official home of Volleyball Yanthu. Register, train, stream live, and chase your dream of representing the nation — all in one place.</p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="#register">Join the Team →</a>
         <button class="btn btn-accent" onclick="LIVE.openStreamModal()">📡 Go Live</button>
@@ -830,7 +830,7 @@ function renderTeams() {
   return `
     <section class="hero" style="padding:2rem 0"><div class="container">
       <span class="tag tag-teal">👥 TEAMS</span>
-      <h1>Every Team in <span class="gradient-text">GZVM</span></h1>
+      <h1>Every Team in <span class="gradient-text">VY</span></h1>
       <p>All registered teams across Malawi. Click a team to see its roster, schedule, and stats.</p>
       <a href="#register" class="btn btn-primary" style="margin-top:1rem">+ Register Your Team</a>
     </div></section>
@@ -983,17 +983,17 @@ function renderRegister() {
           <div class="form-group"><label>Allergies / Medical Conditions</label><textarea name="conditions" class="form-control" placeholder="List any allergies, asthma, or medical conditions coaches should know about."></textarea></div>
           <h3 style="margin-top:1.5rem">Liability Waiver *</h3>
           <div class="card" style="background:var(--c-deeper);max-height:200px;overflow-y:auto;font-size:.85rem;padding:1rem">
-            <p><strong>RELEASE OF LIABILITY</strong></p><p>In consideration of being allowed to participate in Gen Z Volleyball Malawi (GZVM) activities, I, the undersigned, acknowledge and agree that:</p>
+            <p><strong>RELEASE OF LIABILITY</strong></p><p>In consideration of being allowed to participate in Volleyball Yanthu (VY) activities, I, the undersigned, acknowledge and agree that:</p>
             <p>1. Volleyball involves inherent risks of injury, including but not limited to sprains, fractures, head injuries, and in rare cases, death.</p>
             <p>2. I am physically fit to participate and have disclosed all medical conditions.</p>
-            <p>3. I release GZVM, its coaches, volunteers, and partners from any liability for injuries sustained during sanctioned activities.</p>
+            <p>3. I release VY, its coaches, volunteers, and partners from any liability for injuries sustained during sanctioned activities.</p>
             <p>4. I grant permission for emergency medical treatment in case I am unable to provide consent.</p>
             <p>5. I understand my photo/video may be used for promotional purposes.</p>
             <p>6. I confirm I am under 25 years of age as of the date of registration.</p>
           </div>
           <div class="form-group checkbox-row" style="margin-top:1rem"><input type="checkbox" name="waiver" required><label>I have read and agree to the liability waiver above. *</label></div>
-          <div class="form-group checkbox-row"><input type="checkbox" name="photoConsent"><label>I consent to my photo and video being used in GZVM promotional materials.</label></div>
-          <div class="form-group checkbox-row"><input type="checkbox" name="codeOfConduct" required><label>I agree to abide by the GZVM Code of Conduct (respect, fair play, no violence). *</label></div>
+          <div class="form-group checkbox-row"><input type="checkbox" name="photoConsent"><label>I consent to my photo and video being used in VY promotional materials.</label></div>
+          <div class="form-group checkbox-row"><input type="checkbox" name="codeOfConduct" required><label>I agree to abide by the VY Code of Conduct (respect, fair play, no violence). *</label></div>
           <h3 style="margin-top:1.5rem">Initial Self-Rated Skill Levels (0-100)</h3>
           <p class="muted" style="font-size:.9rem">Be honest — you can update these anytime from the Training page.</p>
           <div class="grid-2" id="init-skills" style="margin-top:.5rem"></div>
@@ -1023,7 +1023,7 @@ function registerIntervals() {
   document.querySelectorAll('#init-skills input[type=range]').forEach(r => r.addEventListener('input', e => e.target.nextElementSibling.querySelector('.skill-val').textContent = e.target.value));
   const loadTeamSelect = () => { const sel = document.querySelector('#player-form select[name=team]'); sel.innerHTML = '<option value="">— Free Agent —</option>' + APP.data.teams.map(t => `<option value="${APP.escapeHtml(t.name)}">${APP.escapeHtml(t.name)} (${t.city})</option>`).join(''); };
   loadTeamSelect();
-  document.getElementById('player-form').addEventListener('submit', async e => { e.preventDefault(); const fd = new FormData(e.target); const dob = new Date(fd.get('dob')); const age = Math.floor((Date.now() - dob) / (365.25 * 86400000)); if (age >= 25) return APP.toast('Players must be under 25 years old', 'error'); if (age < 13) return APP.toast('Minimum age is 13', 'error'); const medFile = e.target.medical.files[0]; if (!medFile) return APP.toast('Please upload your medical form', 'error'); const photoFile = e.target.photo.files[0]; const readFileAsDataURL = (file) => new Promise(res => { const r = new FileReader(); r.onload = () => res(r.result); r.readAsDataURL(file); }); const photoUrl = photoFile ? await readFileAsDataURL(photoFile) : null; const medicalUrl = await readFileAsDataURL(medFile); const stats = {}; SKILLS.forEach(s => { stats[s.k] = parseInt(fd.get('skill_' + s.k) || 50); }); const player = { id: APP.uid(), name: fd.get('name'), dob: fd.get('dob'), age, email: fd.get('email'), phone: fd.get('phone'), position: fd.get('position'), team: fd.get('team'), jersey: fd.get('jersey'), photo: photoUrl, emergency: fd.get('emergency'), conditions: fd.get('conditions'), waiver: { signed: true, signedAt: new Date().toISOString() }, photoConsent: !!fd.get('photoConsent'), codeOfConduct: !!fd.get('codeOfConduct'), medical: { name: medFile.name, type: medFile.type, size: medFile.size, url: medicalUrl }, stats, mvps: 0, registeredAt: new Date().toISOString() }; APP.data.players.push(player); APP.save(); APP.toast('Player registered! Welcome to GZVM 🎉', 'success'); e.target.reset(); document.querySelectorAll('.skill-val').forEach(s => s.textContent = '50'); document.getElementById('med-name').textContent = 'No file selected'; document.getElementById('photo-name').textContent = 'No file selected'; });
+  document.getElementById('player-form').addEventListener('submit', async e => { e.preventDefault(); const fd = new FormData(e.target); const dob = new Date(fd.get('dob')); const age = Math.floor((Date.now() - dob) / (365.25 * 86400000)); if (age >= 25) return APP.toast('Players must be under 25 years old', 'error'); if (age < 13) return APP.toast('Minimum age is 13', 'error'); const medFile = e.target.medical.files[0]; if (!medFile) return APP.toast('Please upload your medical form', 'error'); const photoFile = e.target.photo.files[0]; const readFileAsDataURL = (file) => new Promise(res => { const r = new FileReader(); r.onload = () => res(r.result); r.readAsDataURL(file); }); const photoUrl = photoFile ? await readFileAsDataURL(photoFile) : null; const medicalUrl = await readFileAsDataURL(medFile); const stats = {}; SKILLS.forEach(s => { stats[s.k] = parseInt(fd.get('skill_' + s.k) || 50); }); const player = { id: APP.uid(), name: fd.get('name'), dob: fd.get('dob'), age, email: fd.get('email'), phone: fd.get('phone'), position: fd.get('position'), team: fd.get('team'), jersey: fd.get('jersey'), photo: photoUrl, emergency: fd.get('emergency'), conditions: fd.get('conditions'), waiver: { signed: true, signedAt: new Date().toISOString() }, photoConsent: !!fd.get('photoConsent'), codeOfConduct: !!fd.get('codeOfConduct'), medical: { name: medFile.name, type: medFile.type, size: medFile.size, url: medicalUrl }, stats, mvps: 0, registeredAt: new Date().toISOString() }; APP.data.players.push(player); APP.save(); APP.toast('Player registered! Welcome to VY 🎉', 'success'); e.target.reset(); document.querySelectorAll('.skill-val').forEach(s => s.textContent = '50'); document.getElementById('med-name').textContent = 'No file selected'; document.getElementById('photo-name').textContent = 'No file selected'; });
   document.getElementById('team-form').addEventListener('submit', async e => { e.preventDefault(); const fd = new FormData(e.target); const me = APP.currentUser(); if (!me) { APP.toast('Please log in first to register a team', 'warning'); setTimeout(() => location.hash = '#login', 800); return; } const logoFile = e.target.logo.files[0]; const logoUrl = logoFile ? await new Promise(res => { const r = new FileReader(); r.onload = () => res(r.result); r.readAsDataURL(logoFile); }) : null; const team = { id: APP.uid(), name: fd.get('name'), city: fd.get('city'), coach: fd.get('coach'), contact: fd.get('contact'), email: fd.get('email'), level: fd.get('level'), logo: logoUrl, rosterSize: parseInt(fd.get('rosterSize') || 12), members: [me.id], captainId: me.id, createdAt: new Date().toISOString() }; APP.data.teams.push(team); APP.save(); APP.toast('Team registered! 🏐', 'success'); e.target.reset(); loadTeamSelect(); });
   document.querySelectorAll('.tab[data-reg]').forEach(t => t.addEventListener('click', () => { document.querySelectorAll('.tab[data-reg]').forEach(x => x.classList.remove('active')); document.querySelectorAll('.tab-content').forEach(x => x.classList.remove('active')); t.classList.add('active'); document.getElementById('reg-' + t.dataset.reg).classList.add('active'); }));
 }
@@ -1169,5 +1169,6 @@ const { page, params } = getHash();
 navigate(page, params);
 </script>
 
+<script src="js/seo-enhancements.js"></script>
 </body>
 </html>

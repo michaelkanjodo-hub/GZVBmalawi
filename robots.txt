@@ -1,0 +1,28 @@
+# robots.txt for Gen Z Volleyball Malawi
+# https://michaelkanjodo-hub.github.io/GZVBmalawi
+
+User-agent: *
+Allow: /
+Disallow: /js/
+Disallow: /css/
+Disallow: /*.patch$
+Disallow: /*.zip$
+
+# Sitemaps
+Sitemap: https://michaelkanjodo-hub.github.io/GZVBmalawi/sitemap.xml
+
+# Crawl-delay for polite bots
+Crawl-delay: 1
+
+# Allow all major search engines
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Slurp
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /

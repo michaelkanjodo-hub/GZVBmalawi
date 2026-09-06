@@ -184,7 +184,16 @@ section { margin: 3rem 0; }
   transform: rotateZ(-8deg);
   transition: transform 0.3s;
 }
-.brand:hover .logo { transform: rotateZ(8deg) scale(1.05); }
+.brand .brand-logo {
+  width: 46px; height: 46px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--c-primary);
+  box-shadow: var(--shadow-3d), var(--shadow-glow);
+  transform: rotateZ(-8deg);
+  transition: transform 0.3s;
+}
+.brand:hover .logo, .brand:hover .brand-logo { transform: rotateZ(8deg) scale(1.05); }
 .brand small {
   display: block; font-size: 0.6rem; color: var(--c-muted);
   letter-spacing: 3px; font-family: var(--font-body);
