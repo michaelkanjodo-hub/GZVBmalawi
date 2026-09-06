@@ -124,7 +124,6 @@ const APP = {
     const nav = document.querySelector('.nav');
     if (!nav) return;
     const user = this.currentUser();
-    const syncOn = window.SYNC && SYNC.ready;
     const links = [
       { href: 'index.html', label: 'Home' },
       { href: 'training.html', label: 'Training' },
@@ -143,7 +142,7 @@ const APP = {
           <img src="logo.jpg" alt="Volleyball Yathu logo" class="brand-logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
           <div class="logo" style="display:none;">🏐</div>
           <div>
-            VOLLEYBALL <span class="gradient-text">YANTHU</span>
+            VOLLEYBALL <span class="gradient-text">YATHU</span>
             <small>MALAWI</small>
           </div>
         </a>
@@ -347,7 +346,6 @@ const APP = {
         this.renderTicker();
         window.dispatchEvent(new CustomEvent('gzvm:refresh'));
       });
-      this.renderNavbar();
     }
   },
 
