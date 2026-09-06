@@ -1,5 +1,5 @@
 /* =========================================================
-   Volleyball Yanthu — Supabase Sync (Simplified)
+   Volleyball Yathu — Supabase Sync (Simplified)
    Cross-device real-time sync. Just paste your URL + key.
    ========================================================= */
 

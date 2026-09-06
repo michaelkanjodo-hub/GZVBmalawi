@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Volleyball Yanthu — Train. Play. Rise.</title>
-<meta name="description" content="Volleyball Yanthu — the home of under-25 volleyball in Malawi. Training, live streams, registration, leaderboard, and more.">
+<title>Volleyball Yathu — Train. Play. Rise.</title>
+<meta name="description" content="Volleyball Yathu — the home of under-25 volleyball in Malawi. Training, live streams, registration, leaderboard, and more.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -242,7 +242,7 @@ tbody tr:hover{background:rgba(255,59,107,.08)}
    APP — storage, auth, navbar, footer, chat, ticker
    ========================================================= */
 const APP = {
-  name: 'Volleyball Yanthu', short: 'VY', storageKey: 'gzvm_data_v3',
+  name: 'Volleyball Yathu', short: 'VY', storageKey: 'gzvm_data_v3',
   data: { users:[], players:[], teams:[], matches:[], bookings:[], highlights:[], donations:[], chat:[], feedback:[], strategy:[], notifications:[] },
   load() { try { const r = localStorage.getItem(this.storageKey); if (r) this.data = { ...this.data, ...JSON.parse(r) }; } catch(e){} },
   save() { try { localStorage.setItem(this.storageKey, JSON.stringify(this.data)); } catch(e){} },
@@ -302,7 +302,7 @@ const APP = {
       <div style="margin-top:.8rem;display:flex;gap:.5rem"><a href="#">📘</a><a href="#">📸</a><a href="#">🎵</a><a href="#">▶️</a></div></div>
       <div><h4>Quick Links</h4><ul><li><a href="#training">Training Tips</a></li><li><a href="#teams">Teams</a></li><li><a href="#leaderboard">Leaderboard</a></li><li><a href="#matches">Book a Match</a></li><li><a href="#register">Register</a></li><li><a href="#donate">Donate</a></li></ul></div>
       <div><h4>For Teams</h4><ul><li><a href="#locker">Coach Locker Room</a></li><li><a href="#register">Team Sign Up</a></li><li><a href="#matches">Match Booking</a></li><li><a href="#live">Live Streaming</a></li></ul></div>
-      <div><h4>Contact</h4><ul><li>📍 Blantyre, Malawi</li><li>📞 0993139028</li><li>✉️ Michaelkanjodo@gmail.com</li></ul></div>
+      <div><h4>Contact</h4><ul><li>📍 Lilongwe, Malawi</li><li>📞 0888 58 96 92</li><li>✉️ volleyballyathu@gmail.com</li></ul></div>
     </div><div class="footer-bottom">© ${new Date().getFullYear()} ${this.name}. All rights reserved. Built with 🏐 for the under-25 community.</div></div>`;
   },
   renderTicker() {
@@ -484,7 +484,7 @@ function renderHome() {
     <section class="hero"><div class="container">
       <span class="tag tag-pink">🏐 Under-25 Volleyball Community</span>
       <h1>Train Hard.<br>Play <span class="gradient-text">Louder.</span><br>Rise Together.</h1>
-      <p>The official home of Volleyball Yanthu. Register, train, stream live, and chase your dream of representing the nation — all in one place.</p>
+      <p>The official home of Volleyball Yathu. Register, train, stream live, and chase your dream of representing the nation — all in one place.</p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="#register">Join the Team →</a>
         <button class="btn btn-accent" onclick="LIVE.openStreamModal()">📡 Go Live</button>
@@ -983,7 +983,7 @@ function renderRegister() {
           <div class="form-group"><label>Allergies / Medical Conditions</label><textarea name="conditions" class="form-control" placeholder="List any allergies, asthma, or medical conditions coaches should know about."></textarea></div>
           <h3 style="margin-top:1.5rem">Liability Waiver *</h3>
           <div class="card" style="background:var(--c-deeper);max-height:200px;overflow-y:auto;font-size:.85rem;padding:1rem">
-            <p><strong>RELEASE OF LIABILITY</strong></p><p>In consideration of being allowed to participate in Volleyball Yanthu (VY) activities, I, the undersigned, acknowledge and agree that:</p>
+            <p><strong>RELEASE OF LIABILITY</strong></p><p>In consideration of being allowed to participate in Volleyball Yathu (VY) activities, I, the undersigned, acknowledge and agree that:</p>
             <p>1. Volleyball involves inherent risks of injury, including but not limited to sprains, fractures, head injuries, and in rare cases, death.</p>
             <p>2. I am physically fit to participate and have disclosed all medical conditions.</p>
             <p>3. I release VY, its coaches, volunteers, and partners from any liability for injuries sustained during sanctioned activities.</p>

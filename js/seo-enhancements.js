@@ -124,18 +124,18 @@ const SEO = {
       "url": "https://michaelkanjodo-hub.github.io/GZVBmalawi/",
       "logo": "https://michaelkanjodo-hub.github.io/GZVBmalawi/favicon.svg",
       "image": "https://michaelkanjodo-hub.github.io/GZVBmalawi/og-image.html",
-      "telephone": "0993139028",
-      "email": "Michaelkanjodo@gmail.com",
+      "telephone": "0888 58 96 92",
+      "email": "volleyballyathu@gmail.com",
       "address": {
         "@type": "PostalAddress",
-        "addressLocality": "Blantyre",
-        "addressRegion": "Southern Region",
+        "addressLocality": "Lilongwe",
+        "addressRegion": "Central Region",
         "addressCountry": "MW"
       },
       "geo": {
         "@type": "GeoCoordinates",
-        "latitude": "-15.7861",
-        "longitude": "35.0058"
+        "latitude": "-13.9626",
+        "longitude": "33.7741"
       },
       "openingHoursSpecification": {
         "@type": "OpeningHoursSpecification",

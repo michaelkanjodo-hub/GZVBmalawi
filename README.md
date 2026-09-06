@@ -1,6 +1,6 @@
-# 🏐 Volleyball Yanthu
+# 🏐 Volleyball Yathu
 
-The official website for **Volleyball Yanthu** — Malawi's under-25 volleyball community platform.
+The official website for **Volleyball Yathu** — Malawi's under-25 volleyball community platform.
 
 ## 🌐 Live Site
 **https://michaelkanjodo-hub.github.io/GZVBmalawi**
@@ -63,9 +63,11 @@ The official website for **Volleyball Yanthu** — Malawi's under-25 volleyball 
 - 🧹 Auto-cleanup of expired rooms
 
 ## 📞 Contact
-- **Phone**: 0993139028
-- **Email**: Michaelkanjodo@gmail.com
-- **Location**: Blantyre, Malawi
+- **Phone**: 0888 58 96 92 / +265 888 58 96 92
+- **Email**: volleyballyathu@gmail.com
+- **Location**: Lilongwe, Malawi
+- **Areas Served**: Lilongwe District, Blantyre District, Mzuzu
+- **Hours**: Always Open
 
 ## 🛠️ Tech Stack
 - Vanilla HTML, CSS, JavaScript (no build step)

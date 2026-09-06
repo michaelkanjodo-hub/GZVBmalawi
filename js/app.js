@@ -1,10 +1,10 @@
 /* =========================================================
-   Volleyball Yanthu — Core App Logic
+   Volleyball Yathu — Core App Logic
    Storage layer + utilities + shared UI
    ========================================================= */
 
 const APP = {
-  name: 'Volleyball Yanthu',
+  name: 'Volleyball Yathu',
   short: 'VY',
   storageKey: 'vy_data_v2',
 
@@ -140,7 +140,7 @@ const APP = {
     nav.innerHTML = `
       <div class="container nav-inner">
         <a class="brand" href="index.html">
-          <img src="logo.jpg" alt="Volleyball Yanthu logo" class="brand-logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
+          <img src="logo.jpg" alt="Volleyball Yathu logo" class="brand-logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
           <div class="logo" style="display:none;">🏐</div>
           <div>
             VOLLEYBALL <span class="gradient-text">YANTHU</span>
@@ -204,9 +204,12 @@ const APP = {
           <div>
             <h4>Contact</h4>
             <ul>
-              <li>📍 Blantyre, Malawi</li>
-              <li>📞 0993139028</li>
-              <li>✉️ Michaelkanjodo@gmail.com</li>
+              <li>📍 Lilongwe, Malawi</li>
+              <li>📍 Lilongwe District · Blantyre District · Mzuzu</li>
+              <li>📞 0888 58 96 92</li>
+              <li>📞 +265 888 58 96 92</li>
+              <li>✉️ volleyballyathu@gmail.com</li>
+              <li>⏰ Always Open</li>
             </ul>
           </div>
         </div>
@@ -240,7 +243,7 @@ const APP = {
       items.push(`<span class="${cls}">🏐 ${m.homeTeam} ${m.score.home} - ${m.score.away} ${m.awayTeam} → ${winner} wins!</span>`);
     });
     if (items.length === 0) {
-      el.innerHTML = '<span>🏐 Welcome to Volleyball Yanthu — register a team to get results on the board!</span><span>🏐 Welcome to Volleyball Yanthu — register a team to get results on the board!</span>';
+      el.innerHTML = '<span>🏐 Welcome to Volleyball Yathu — register a team to get results on the board!</span><span>🏐 Welcome to Volleyball Yathu — register a team to get results on the board!</span>';
     } else {
       el.innerHTML = items.join('') + items.join('');
     }

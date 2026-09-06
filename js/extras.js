@@ -17,7 +17,7 @@ const EXTRAS = {
     { title: 'Locker', href: 'locker.html', keys: 'coach strategy feedback roster' }
   ],
   faqs: [
-    { q: 'Who can join Volleyball Yanthu?', a: 'Players under 25. You must be 13+ to register, and 18+ (or have a guardian) to sign the waiver.' },
+    { q: 'Who can join Volleyball Yathu?', a: 'Players under 25. You must be 13+ to register, and 18+ (or have a guardian) to sign the waiver.' },
     { q: 'How do I watch a live stream?', a: 'Open Live, or tap a Watch link someone shared. Camera streams use a direct watch link — no codes to copy.' },
     { q: 'How do I book a match?', a: 'Log in, go to Matches, tap Book a Match, pick your team, venue and time.' },
     { q: 'Is my data private?', a: 'Profile photos and scores stay in your browser unless league sync is configured by an admin. Medical forms are only for coaches.' },
@@ -305,7 +305,7 @@ const EXTRAS = {
     const panel = document.createElement('div');
     panel.className = 'contact-panel';
     panel.innerHTML = `<h3>Contact</h3>
-      <p class="muted" style="font-size:0.85rem">Blantyre · 0993139028 · Michaelkanjodo@gmail.com</p>
+      <p class="muted" style="font-size:0.85rem">Lilongwe, Malawi · 0888 58 96 92 · volleyballyathu@gmail.com</p>
       <form id="contact-form">
         <div class="form-group"><label>Name</label><input class="form-control" name="name" required></div>
         <div class="form-group"><label>Email</label><input class="form-control" type="email" name="email" required></div>
@@ -319,7 +319,7 @@ const EXTRAS = {
       e.preventDefault();
       const fd = new FormData(e.target);
       const body = encodeURIComponent(`${fd.get('msg')}\n\nFrom: ${fd.get('name')} <${fd.get('email')}>`);
-      location.href = `mailto:Michaelkanjodo@gmail.com?subject=${encodeURIComponent('VY contact')}&body=${body}`;
+      location.href = `mailto:volleyballyathu@gmail.com?subject=${encodeURIComponent('VY contact')}&body=${body}`;
       this.showSuccess(e.target, 'Ready to send', 'Your email app should open. We usually reply within 2 days.');
     });
   },

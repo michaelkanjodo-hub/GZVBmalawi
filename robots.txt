@@ -1,4 +1,4 @@
-# robots.txt for Gen Z Volleyball Malawi
+# robots.txt for Volleyball Yathu
 # https://michaelkanjodo-hub.github.io/GZVBmalawi
 
 User-agent: *
