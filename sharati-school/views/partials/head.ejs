@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><%= seo.title ? seo.title + ' | ' + s.short_name : s.short_name + ' | Nursery & Primary School in Lilongwe, Malawi' %></title>
+<meta name="description" content="<%= seo.desc || (s.short_name + ' provides quality nursery and primary education in ' + s.address + ', Malawi — a safe, caring and inspiring environment for children.') %>">
+<meta name="keywords" content="private school Lilongwe, nursery school Malawi, primary school Area 51, Cambridge syllabus Malawi, Sharati">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="<%= s.school_name %>">
+<meta property="og:title" content="<%= seo.title ? seo.title + ' | ' + s.short_name : s.short_name %>">
+<meta property="og:description" content="<%= seo.desc || s.tagline %>">
+<meta property="og:image" content="/img/placeholder.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f5132">
+<link rel="icon" href="/img/logo.svg">
+<link rel="preload" as="style" href="/css/style.css">
+<link rel="stylesheet" href="/css/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"School","name":"<%= s.school_name %>","description":"<%= s.tagline %>","telephone":"<%= s.phone %>","email":"<%= s.email %>","address":{"@type":"PostalAddress","streetAddress":"<%= s.address %>","addressLocality":"Lilongwe","addressCountry":"MW"},"image":"/img/placeholder.svg"}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>

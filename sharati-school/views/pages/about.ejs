@@ -1,0 +1,82 @@
+<%- include('../partials/head') %>
+<%- include('../partials/nav') %>
+<main id="main">
+<%- include('../partials/pagehead', { title: 'About Us', sub: 'Who we are, what we believe and how we teach.' }) %>
+
+<section>
+  <div class="wrap split reveal">
+    <div>
+      <span class="eyebrow">Welcome</span>
+      <h2>Welcome to <%= s.short_name %></h2>
+      <p><%= s.about_intro %></p>
+      <p>We believe every child learns best when they feel safe, known and encouraged. Our classes are kept small so teachers can give attention to each learner, and we keep parents closely involved in their child's progress.</p>
+      <p>Alongside academic work we deliberately teach discipline, confidence, creativity, good character and practical skills — the qualities that serve a child long after primary school.</p>
+      <a class="btn btn-primary" href="/academics">Explore Our Academics</a>
+    </div>
+    <img src="/img/placeholder.svg" alt="Pupils and teacher in a classroom at <%= s.short_name %>" loading="lazy">
+  </div>
+</section>
+
+<section class="soft">
+  <div class="wrap">
+    <div class="grid g2 reveal">
+      <div class="panel">
+        <div class="icon-badge" aria-hidden="true">🎯</div>
+        <h3>Our Mission</h3>
+        <p><%= s.mission %></p>
+      </div>
+      <div class="panel">
+        <div class="icon-badge" aria-hidden="true">🌍</div>
+        <h3>Our Vision</h3>
+        <p><%= s.vision %></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Core Values</span>
+      <h2>What We Stand For</h2>
+      <p>These seven values shape daily life at our school — in the classroom, on the field and at home.</p>
+    </div>
+    <div class="grid g4 reveal">
+      <% [['Excellence','🏅','Doing our best work in everything, every day.'],
+          ['Discipline','⏰','Good habits, punctuality and self-control.'],
+          ['Respect','🤝','Courtesy towards teachers, parents and one another.'],
+          ['Integrity','💎','Honesty in work, play and speech.'],
+          ['Creativity','🎨','Curiosity, imagination and original thinking.'],
+          ['Teamwork','🧩','Learning and achieving together.'],
+          ['Responsibility','🌱','Caring for our school, our environment and ourselves.']].forEach(function(v){ %>
+      <div class="card"><div class="card-body">
+        <div class="icon-badge" aria-hidden="true"><%= v[1] %></div>
+        <h3><%= v[0] %></h3><p><%= v[2] %></p>
+      </div></div>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<section class="soft">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Our People</span>
+      <h2>Leadership &amp; Teachers</h2>
+      <p>Meet the team who look after your child every day.</p>
+    </div>
+    <div class="grid g4 reveal">
+      <% d.staff.slice(0,4).forEach(function(t){ %>
+      <div class="card staff-card">
+        <div class="ph"><img src="<%= t.photo || '/img/avatar.svg' %>" alt="<%= t.name %>, <%= t.position %>" loading="lazy"></div>
+        <div class="card-body"><h3><%= t.name %></h3><p class="news-meta"><%= t.position %></p></div>
+      </div>
+      <% }) %>
+    </div>
+    <p class="center" style="margin-top:2rem"><a class="btn btn-ghost" href="/staff">Meet All Staff</a></p>
+  </div>
+</section>
+
+<%- include('../partials/band') %>
+</main>
+<%- include('../partials/footer') %>

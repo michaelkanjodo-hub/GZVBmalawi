@@ -1,0 +1,38 @@
+<%- include('../partials/head') %>
+<%- include('../partials/nav') %>
+<main id="main">
+<%- include('../partials/pagehead', { title: 'Gallery', sub: 'Life at our school — classrooms, pupils, teachers, sports and events.' }) %>
+<section>
+  <div class="wrap">
+    <% var cats = Array.from(new Set(d.gallery.map(function(g){return g.category||'Other'}))); %>
+    <div class="gal-filters reveal">
+      <button class="on" data-cat="all">All</button>
+      <% cats.forEach(function(c){ %><button data-cat="<%= c %>"><%= c %></button><% }) %>
+    </div>
+    <% if (!d.gallery.length) { %>
+      <p class="center muted">Photos will appear here once the school uploads them from the admin dashboard.</p>
+    <% } %>
+    <div class="gal-grid reveal" id="gal-grid">
+      <% d.gallery.forEach(function(g){ %>
+      <figure class="gal-item" data-cat="<%= g.category %>" data-full="<%= g.image %>" data-caption="<%= g.caption %>" role="button" tabindex="0" aria-label="View photo: <%= g.caption %>">
+        <img src="<%= g.image %>" alt="<%= g.caption || (g.category + ' photo') %>" loading="lazy">
+        <figcaption><%= g.caption %></figcaption>
+      </figure>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<div class="lightbox" id="lightbox" aria-modal="true" role="dialog" aria-label="Photo viewer">
+  <button class="lb-close" aria-label="Close">✕</button>
+  <button class="lb-prev" aria-label="Previous photo">‹</button>
+  <button class="lb-next" aria-label="Next photo">›</button>
+  <div>
+    <img src="" alt="">
+    <p class="lb-cap"></p>
+  </div>
+</div>
+
+<%- include('../partials/band') %>
+</main>
+<%- include('../partials/footer') %>

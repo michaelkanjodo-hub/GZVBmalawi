@@ -1,0 +1,72 @@
+<%- include('../partials/head') %>
+<%- include('../partials/nav') %>
+<main id="main">
+<%- include('../partials/pagehead', { title: 'Parent Information', sub: 'Term dates, fees, uniform, school rules and meetings — everything in one place.' }) %>
+
+<section>
+  <div class="wrap">
+    <div class="grid g4 reveal" style="margin-bottom:2.5rem">
+      <a class="card" href="#calendar"><div class="card-body"><div class="icon-badge">📅</div><h3>School Calendar</h3><p>Term opening and closing dates.</p></div></a>
+      <a class="card" href="#fees"><div class="card-body"><div class="icon-badge">💳</div><h3>Fees Information</h3><p>Fee structure and payment options.</p></div></a>
+      <a class="card" href="#uniform"><div class="card-body"><div class="icon-badge">👕</div><h3>Uniform</h3><p>What pupils are expected to wear.</p></div></a>
+      <a class="card" href="#rules"><div class="card-body"><div class="icon-badge">📋</div><h3>School Rules</h3><p>Our expectations of every pupil.</p></div></a>
+      <a class="card" href="#meetings"><div class="card-body"><div class="icon-badge">👨‍👩‍👧</div><h3>Parent Meetings</h3><p>When parents and teachers meet.</p></div></a>
+      <a class="card" href="#notices"><div class="card-body"><div class="icon-badge">📢</div><h3>Announcements</h3><p>Important notices from the office.</p></div></a>
+      <a class="card" href="/news"><div class="card-body"><div class="icon-badge">📰</div><h3>School News</h3><p>Latest articles and updates.</p></div></a>
+      <a class="card" href="/contact"><div class="card-body"><div class="icon-badge">☎️</div><h3>Contact Office</h3><p>Call, WhatsApp or email us.</p></div></a>
+    </div>
+  </div>
+</section>
+
+<section class="soft" id="calendar">
+  <div class="wrap reveal">
+    <h2>School Calendar &amp; Term Dates</h2>
+    <div class="panel table-scroll">
+      <table class="tbl">
+        <thead><tr><th>Term</th><th>Opens</th><th>Closes</th><th>Notes</th></tr></thead>
+        <tbody>
+        <% d.calendar.forEach(function(c){ %>
+          <tr><td><strong><%= c.term %></strong></td><td><%= c.opens %></td><td><%= c.closes %></td><td><%= c.notes %></td></tr>
+        <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="fees">
+  <div class="wrap reveal">
+    <h2>Fees Information</h2>
+    <div class="alert alert-note"><%= s.fees_note %></div>
+    <div class="panel table-scroll">
+      <table class="tbl">
+        <thead><tr><th>Class</th><th>Per Term</th><th>Notes</th></tr></thead>
+        <tbody>
+        <% d.fees.forEach(function(f){ %>
+          <tr><td><strong><%= f.class_name %></strong></td><td><%= f.term_fee %></td><td><%= f.notes %></td></tr>
+        <% }) %>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:1.2rem"><a class="btn btn-primary" href="<%= waLink('Hello, I would like to ask about school fees.') %>" target="_blank" rel="noopener">Ask about fees on WhatsApp</a></p>
+  </div>
+</section>
+
+<section class="soft">
+  <div class="wrap grid g2 reveal">
+    <div class="panel" id="uniform"><div class="icon-badge">👕</div><h3>Uniform Information</h3><p><%= s.uniform_info %></p></div>
+    <div class="panel" id="rules"><div class="icon-badge">📋</div><h3>School Rules</h3><p><%= s.rules_info %></p></div>
+    <div class="panel" id="meetings"><div class="icon-badge">👨‍👩‍👧</div><h3>Parent Meetings</h3><p><%= s.meetings_info %></p></div>
+    <div class="panel" id="notices">
+      <div class="icon-badge">📢</div><h3>Important Announcements</h3>
+      <% if (!d.announcements.length) { %><p class="muted">No current announcements.</p><% } %>
+      <ul class="list">
+        <% d.announcements.forEach(function(a){ %><li><strong><%= a.title %></strong> — <%= a.body %></li><% }) %>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/band') %>
+</main>
+<%- include('../partials/footer') %>

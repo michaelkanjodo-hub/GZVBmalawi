@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Staff Login — <%= s.short_name %></title>
+<link rel="icon" href="/img/logo.svg">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="login-wrap">
+  <div class="login-card">
+    <img src="/img/logo.svg" alt="<%= s.short_name %> logo" width="64" height="64">
+    <h1 style="font-size:1.4rem;text-align:center">Administrator Login</h1>
+    <p class="center small muted"><%= s.short_name %></p>
+    <% if (error) { %><div class="alert alert-err"><%= error %></div><% } %>
+    <form method="post" action="/admin/login">
+      <input type="hidden" name="next" value="<%= next %>">
+      <div class="field"><label for="u">Username</label><input id="u" name="username" required autocomplete="username" autofocus></div>
+      <div class="field"><label for="p">Password</label><input id="p" name="password" type="password" required autocomplete="current-password"></div>
+      <button class="btn btn-primary btn-block" type="submit">Sign In</button>
+    </form>
+    <p class="center small muted" style="margin-top:1rem"><a href="/">← Back to website</a></p>
+  </div>
+</div>
+</body>
+</html>

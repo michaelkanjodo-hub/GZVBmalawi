@@ -1,0 +1,50 @@
+<%- include('./layout-top') %>
+<h1 style="font-size:1.6rem">Welcome back, <%= user.username %> 👋</h1>
+<p class="muted">Update your website content from here — nothing needs to be edited in code.</p>
+
+<div class="stat-grid">
+  <div class="stat"><b><%= counts.applications %></b><span>New applications</span></div>
+  <div class="stat"><b><%= counts.messages %></b><span>Unread messages</span></div>
+  <div class="stat"><b><%= counts.news %></b><span>News articles</span></div>
+  <div class="stat"><b><%= counts.announcements %></b><span>Announcements</span></div>
+  <div class="stat"><b><%= counts.gallery %></b><span>Gallery photos</span></div>
+  <div class="stat"><b><%= counts.staff %></b><span>Staff profiles</span></div>
+</div>
+
+<div class="acard">
+  <h3>Quick actions</h3>
+  <div class="rowacts">
+    <a class="btn btn-primary btn-sm" href="/admin/r/news">Add news article</a>
+    <a class="btn btn-primary btn-sm" href="/admin/r/gallery">Upload gallery photo</a>
+    <a class="btn btn-primary btn-sm" href="/admin/r/announcements">Post an announcement</a>
+    <a class="btn btn-ghost btn-sm" href="/admin/r/staff">Add a teacher</a>
+    <a class="btn btn-ghost btn-sm" href="/admin/settings">Edit school &amp; contact info</a>
+  </div>
+</div>
+
+<div class="acard">
+  <h3>Latest applications</h3>
+  <% if (!recentApps.length) { %><p class="muted small">No applications yet.</p><% } else { %>
+  <div class="table-scroll"><table class="tbl">
+    <thead><tr><th>Child</th><th>Class</th><th>Parent</th><th>Phone</th><th>Status</th></tr></thead>
+    <tbody><% recentApps.forEach(function(a){ %>
+      <tr><td><%= a.child_name %></td><td><%= a.class_applied %></td><td><%= a.parent_name %></td><td><%= a.phone %></td><td><span class="pill <%= a.status==='new'?'pill-new':'' %>"><%= a.status %></span></td></tr>
+    <% }) %></tbody>
+  </table></div>
+  <p style="margin-top:1rem"><a class="btn btn-ghost btn-sm" href="/admin/applications">View all applications</a></p>
+  <% } %>
+</div>
+
+<div class="acard">
+  <h3>Latest messages</h3>
+  <% if (!recentMessages.length) { %><p class="muted small">No messages yet.</p><% } else { %>
+  <div class="table-scroll"><table class="tbl">
+    <thead><tr><th>Name</th><th>Subject</th><th>Phone</th><th>Received</th></tr></thead>
+    <tbody><% recentMessages.forEach(function(m){ %>
+      <tr><td><%= m.name %> <% if(!m.read){ %><span class="pill pill-new">new</span><% } %></td><td><%= m.subject %></td><td><%= m.phone %></td><td class="small"><%= m.created_at %></td></tr>
+    <% }) %></tbody>
+  </table></div>
+  <p style="margin-top:1rem"><a class="btn btn-ghost btn-sm" href="/admin/messages">View inbox</a></p>
+  <% } %>
+</div>
+<%- include('./layout-bottom') %>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin — <%= s.short_name %></title>
+<link rel="icon" href="/img/logo.svg">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="admin-body">
+<div class="admin-top">
+  <div class="wrap">
+    <strong>🔐 <%= s.short_name %> — Admin Dashboard</strong>
+    <span>
+      <a href="/" target="_blank" rel="noopener">View website ↗</a>
+      &nbsp;|&nbsp; Signed in as <strong><%= user.username %></strong> &nbsp;
+      <form method="post" action="/admin/logout" style="display:inline">
+        <button class="btn btn-sm btn-accent" type="submit">Log out</button>
+      </form>
+    </span>
+  </div>
+</div>
+<div class="admin-layout">
+  <aside class="side">
+    <a href="/admin" class="<%= path==='/admin'?'on':'' %>">📊 Overview</a>
+    <h5>Inbox</h5>
+    <a href="/admin/messages" class="<%= path.indexOf('/admin/messages')===0?'on':'' %>">✉️ Contact Messages</a>
+    <a href="/admin/applications" class="<%= path.indexOf('/admin/applications')===0?'on':'' %>">📝 Applications</a>
+    <h5>Content</h5>
+    <a href="/admin/r/news" class="<%= path.indexOf('/admin/r/news')===0?'on':'' %>">📰 News</a>
+    <a href="/admin/r/announcements" class="<%= path.indexOf('/admin/r/announcements')===0?'on':'' %>">📢 Announcements</a>
+    <a href="/admin/r/gallery" class="<%= path.indexOf('/admin/r/gallery')===0?'on':'' %>">🖼️ Gallery</a>
+    <a href="/admin/r/staff" class="<%= path.indexOf('/admin/r/staff')===0?'on':'' %>">👩‍🏫 Teachers &amp; Staff</a>
+    <h5>School</h5>
+    <a href="/admin/r/classes" class="<%= path.indexOf('/admin/r/classes')===0?'on':'' %>">🏫 Classes</a>
+    <a href="/admin/r/subjects" class="<%= path.indexOf('/admin/r/subjects')===0?'on':'' %>">📘 Subjects</a>
+    <a href="/admin/r/facilities" class="<%= path.indexOf('/admin/r/facilities')===0?'on':'' %>">🏗️ Facilities</a>
+    <a href="/admin/r/activities" class="<%= path.indexOf('/admin/r/activities')===0?'on':'' %>">⚽ Activities</a>
+    <h5>Admissions &amp; Parents</h5>
+    <a href="/admin/r/steps" class="<%= path.indexOf('/admin/r/steps')===0?'on':'' %>">🪜 Admission Steps</a>
+    <a href="/admin/r/requirements" class="<%= path.indexOf('/admin/r/requirements')===0?'on':'' %>">📄 Requirements</a>
+    <a href="/admin/r/fees" class="<%= path.indexOf('/admin/r/fees')===0?'on':'' %>">💳 School Fees</a>
+    <a href="/admin/r/calendar" class="<%= path.indexOf('/admin/r/calendar')===0?'on':'' %>">📅 Term Dates</a>
+    <h5>Settings</h5>
+    <a href="/admin/settings" class="<%= path.indexOf('/admin/settings')===0?'on':'' %>">⚙️ School &amp; Contact Info</a>
+  </aside>
+  <main class="admin-main">

@@ -1,0 +1,23 @@
+<%- include('../partials/head') %>
+<%- include('../partials/nav') %>
+<main id="main">
+<%- include('../partials/pagehead', { title: 'Teachers & Leadership', sub: 'The team who teach, guide and care for our pupils.' }) %>
+<section>
+  <div class="wrap">
+    <div class="grid g3 reveal">
+      <% d.staff.forEach(function(t){ %>
+      <article class="card staff-card">
+        <div class="ph"><img src="<%= t.photo || '/img/avatar.svg' %>" alt="<%= t.name %>, <%= t.position %>" loading="lazy"></div>
+        <div class="card-body">
+          <h3><%= t.name %></h3>
+          <p class="news-meta"><%= t.position %></p>
+          <p><%= t.bio %></p>
+        </div>
+      </article>
+      <% }) %>
+    </div>
+  </div>
+</section>
+<%- include('../partials/band') %>
+</main>
+<%- include('../partials/footer') %>

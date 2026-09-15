@@ -1,0 +1,72 @@
+<%- include('./layout-top') %>
+<h1 style="font-size:1.5rem">School &amp; Contact Information</h1>
+<% if (saved === '1') { %><div class="alert alert-ok">Settings saved successfully.</div><% } %>
+<% if (saved === 'pass') { %><div class="alert alert-ok">Password changed successfully.</div><% } %>
+<% if (saved === 'badpass') { %><div class="alert alert-err">Current password is incorrect.</div><% } %>
+<% if (saved === 'short') { %><div class="alert alert-err">New password must be at least 8 characters.</div><% } %>
+
+<form method="post" action="/admin/settings">
+<div class="acard">
+  <h3>Identity</h3>
+  <div class="form2">
+    <div class="field full"><label for="school_name">School Name</label><input id="school_name" name="school_name" value="<%= s.school_name %>"></div>
+    <div class="field"><label for="short_name">Short Name (used in menus)</label><input id="short_name" name="short_name" value="<%= s.short_name %>"></div>
+    <div class="field"><label for="motto">School Motto</label><input id="motto" name="motto" value="<%= s.motto %>"></div>
+    <div class="field full"><label for="tagline">Hero Supporting Text</label><textarea id="tagline" name="tagline"><%= s.tagline %></textarea></div>
+  </div>
+</div>
+
+<div class="acard">
+  <h3>Contact Details</h3>
+  <div class="form2">
+    <div class="field full"><label for="address">Physical Address</label><input id="address" name="address" value="<%= s.address %>"></div>
+    <div class="field full"><label for="postal">Postal Address</label><input id="postal" name="postal" value="<%= s.postal %>"></div>
+    <div class="field"><label for="phone">Phone (dial format, e.g. +265889977555)</label><input id="phone" name="phone" value="<%= s.phone %>"></div>
+    <div class="field"><label for="phone_display">Phone (as displayed)</label><input id="phone_display" name="phone_display" value="<%= s.phone_display %>"></div>
+    <div class="field"><label for="whatsapp">WhatsApp number (digits only, with country code)</label><input id="whatsapp" name="whatsapp" value="<%= s.whatsapp %>"></div>
+    <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" value="<%= s.email %>"></div>
+    <div class="field full"><label for="hours">Opening Hours</label><input id="hours" name="hours" value="<%= s.hours %>"></div>
+    <div class="field full"><label for="facebook">Facebook Page URL</label><input id="facebook" name="facebook" value="<%= s.facebook %>"></div>
+    <div class="field full"><label for="map_embed">Google Maps Embed URL</label><input id="map_embed" name="map_embed" value="<%= s.map_embed %>"></div>
+    <div class="field full"><label for="map_link">Google Maps Link (opens in Maps app)</label><input id="map_link" name="map_link" value="<%= s.map_link %>"></div>
+  </div>
+</div>
+
+<div class="acard">
+  <h3>About the School</h3>
+  <div class="form2">
+    <div class="field full"><label for="about_intro">Welcome / About Text</label><textarea id="about_intro" name="about_intro"><%= s.about_intro %></textarea></div>
+    <div class="field full"><label for="mission">Mission</label><textarea id="mission" name="mission"><%= s.mission %></textarea></div>
+    <div class="field full"><label for="vision">Vision</label><textarea id="vision" name="vision"><%= s.vision %></textarea></div>
+  </div>
+</div>
+
+<div class="acard">
+  <h3>Admissions &amp; Parent Information</h3>
+  <div class="form2">
+    <div class="field full"><label><input type="checkbox" name="admissions_open" value="1" style="width:auto;margin-right:.5rem" <%= s.admissions_open === '1' ? 'checked' : '' %>> Show “Admissions Are Open”</label></div>
+    <div class="field full"><label for="fees_note">Fees Note</label><textarea id="fees_note" name="fees_note"><%= s.fees_note %></textarea></div>
+    <div class="field full"><label for="uniform_info">Uniform Information</label><textarea id="uniform_info" name="uniform_info"><%= s.uniform_info %></textarea></div>
+    <div class="field full"><label for="rules_info">School Rules</label><textarea id="rules_info" name="rules_info"><%= s.rules_info %></textarea></div>
+    <div class="field full"><label for="meetings_info">Parent Meetings</label><textarea id="meetings_info" name="meetings_info"><%= s.meetings_info %></textarea></div>
+  </div>
+  <button class="btn btn-primary" type="submit">Save All Settings</button>
+</div>
+</form>
+
+<div class="acard">
+  <h3>Change Password</h3>
+  <form method="post" action="/admin/password">
+    <div class="form2">
+      <div class="field"><label for="cur">Current password</label><input id="cur" name="current" type="password" required autocomplete="current-password"></div>
+      <div class="field"><label for="np">New password (min 8 characters)</label><input id="np" name="new" type="password" required minlength="8" autocomplete="new-password"></div>
+    </div>
+    <button class="btn btn-danger" type="submit">Update Password</button>
+  </form>
+</div>
+
+<div class="acard">
+  <h3>Logo &amp; Photos</h3>
+  <p class="small muted">The site currently uses neutral placeholders. Upload your real logo as <code>public/img/logo.svg</code> (or replace the path in the templates with your own file), and upload all photos through the Gallery, News, Staff, Facilities and Activities sections above.</p>
+</div>
+<%- include('./layout-bottom') %>

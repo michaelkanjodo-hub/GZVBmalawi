@@ -1,0 +1,35 @@
+<div class="topbar">
+  <div class="wrap topbar-in">
+    <span class="tb-item">📍 <%= s.address %></span>
+    <span class="tb-right">
+      <a href="tel:<%= s.phone.replace(/\s/g,'') %>">📞 <%= s.phone_display %></a>
+      <a href="mailto:<%= s.email %>">✉️ <%= s.email %></a>
+    </span>
+  </div>
+</div>
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="/">
+      <img src="/img/logo.svg" alt="<%= s.school_name %> logo" width="52" height="52">
+      <span class="brand-txt">
+        <strong><%= s.short_name %></strong>
+        <small>Nursery &amp; Primary • Lilongwe</small>
+      </span>
+    </a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="menu" id="menu" aria-label="Main navigation">
+      <a href="/" class="<%= page==='home'?'on':'' %>">Home</a>
+      <a href="/about" class="<%= page==='about'?'on':'' %>">About Us</a>
+      <a href="/academics" class="<%= page==='academics'?'on':'' %>">Academics</a>
+      <a href="/admissions" class="<%= page==='admissions'?'on':'' %>">Admissions</a>
+      <a href="/facilities" class="<%= page==='facilities'?'on':'' %>">Facilities</a>
+      <a href="/activities" class="<%= page==='activities'?'on':'' %>">Activities</a>
+      <a href="/gallery" class="<%= page==='gallery'?'on':'' %>">Gallery</a>
+      <a href="/news" class="<%= page==='news'?'on':'' %>">News</a>
+      <a href="/contact" class="<%= page==='contact'?'on':'' %>">Contact</a>
+      <a class="btn btn-accent nav-cta" href="/apply">Apply Now</a>
+    </nav>
+  </div>
+</header>

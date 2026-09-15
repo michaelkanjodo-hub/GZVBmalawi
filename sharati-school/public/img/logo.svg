@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="School logo placeholder">
+<rect width="120" height="120" rx="24" fill="#0f5132"/>
+<path d="M22 46l38-18 38 18-38 18z" fill="#e0a325"/>
+<path d="M34 58v22c0 8 12 14 26 14s26-6 26-14V58L60 72z" fill="#ffffff" fill-opacity=".92"/>
+<rect x="94" y="52" width="4" height="26" rx="2" fill="#e0a325"/>
+<text x="60" y="112" text-anchor="middle" font-family="Georgia,serif" font-size="13" fill="#cfe3d8">LOGO</text>
+</svg>

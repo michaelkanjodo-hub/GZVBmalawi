@@ -1,0 +1,23 @@
+<%- include('../partials/head') %>
+<%- include('../partials/nav') %>
+<main id="main">
+<section class="page-head">
+  <div class="wrap">
+    <p class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/news">News</a> &rsaquo; <%= article.title %></p>
+    <h1><%= article.title %></h1>
+    <p class="news-meta"><%= article.date %></p>
+  </div>
+</section>
+<section>
+  <div class="wrap article-body">
+    <% if (article.image) { %>
+      <img src="<%= article.image %>" alt="<%= article.title %>" style="border-radius:22px;margin-bottom:1.6rem" loading="lazy">
+    <% } %>
+    <% if (article.summary) { %><p><strong><%= article.summary %></strong></p><% } %>
+    <% (article.body || '').split(/\n+/).filter(Boolean).forEach(function(p){ %><p><%= p %></p><% }) %>
+    <p style="margin-top:2rem"><a class="btn btn-ghost" href="/news">&larr; Back to all news</a></p>
+  </div>
+</section>
+<%- include('../partials/band') %>
+</main>
+<%- include('../partials/footer') %>

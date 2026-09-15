@@ -1,0 +1,70 @@
+<%- include('./layout-top') %>
+<h1 style="font-size:1.5rem"><%= cfg.label %></h1>
+<p class="muted">Add, edit or delete items. Changes appear on the website immediately.</p>
+
+<div class="acard">
+  <h3><%= editing ? 'Edit item #' + editing.id : 'Add new item' %></h3>
+  <form method="post" action="/admin/r/<%= key %>" enctype="multipart/form-data">
+    <% if (editing) { %><input type="hidden" name="id" value="<%= editing.id %>"><% } %>
+    <div class="form2">
+      <% cfg.fields.forEach(function(f){
+           var val = editing ? (editing[f] == null ? '' : editing[f]) : '';
+           var label = f.replace(/_/g,' ').replace(/\b\w/g, function(c){return c.toUpperCase()});
+           var isImg = cfg.imageField === f; %>
+        <% if (BOOLS.has(f)) { %>
+          <div class="field">
+            <label for="f_<%= f %>"><%= label %></label>
+            <label style="font-weight:400"><input type="checkbox" id="f_<%= f %>" name="<%= f %>" value="1" style="width:auto;margin-right:.5rem" <%= (editing ? val == 1 : true) ? 'checked' : '' %>> Visible on website</label>
+          </div>
+        <% } else if (LONG.has(f)) { %>
+          <div class="field full"><label for="f_<%= f %>"><%= label %></label><textarea id="f_<%= f %>" name="<%= f %>"><%= val %></textarea></div>
+        <% } else if (f === 'date') { %>
+          <div class="field"><label for="f_date">Date</label><input id="f_date" type="date" name="date" value="<%= val %>"></div>
+        <% } else if (f === 'sort') { %>
+          <div class="field"><label for="f_sort">Display Order</label><input id="f_sort" type="number" name="sort" value="<%= val || 0 %>"></div>
+        <% } else { %>
+          <div class="field<%= isImg ? ' full' : '' %>"><label for="f_<%= f %>"><%= label %><% if(isImg){ %> (path — or upload below)<% } %></label><input id="f_<%= f %>" name="<%= f %>" value="<%= val %>"></div>
+        <% } %>
+      <% }) %>
+      <% if (cfg.imageField) { %>
+        <div class="field full">
+          <label for="f_upload">Upload image (JPG/PNG, max 6MB) — replaces the path above</label>
+          <input id="f_upload" type="file" name="upload" accept="image/*">
+        </div>
+      <% } %>
+    </div>
+    <button class="btn btn-primary" type="submit"><%= editing ? 'Save changes' : 'Add item' %></button>
+    <% if (editing) { %><a class="btn btn-ghost" href="/admin/r/<%= key %>">Cancel</a><% } %>
+  </form>
+</div>
+
+<div class="acard">
+  <h3>Existing items (<%= rows.length %>)</h3>
+  <% if (!rows.length) { %><p class="muted small">Nothing here yet.</p><% } else { %>
+  <div class="table-scroll">
+    <table class="tbl">
+      <thead><tr><% cfg.fields.forEach(function(f){ %><th><%= f.replace(/_/g,' ') %></th><% }) %><th>Actions</th></tr></thead>
+      <tbody>
+        <% rows.forEach(function(r){ %>
+        <tr>
+          <% cfg.fields.forEach(function(f){ %>
+            <td>
+              <% if (cfg.imageField === f && r[f]) { %><img src="<%= r[f] %>" alt="">
+              <% } else if (BOOLS.has(f)) { %><%= r[f] ? 'Yes' : 'No' %>
+              <% } else { %><%= String(r[f] == null ? '' : r[f]).slice(0,90) %><%= String(r[f]||'').length > 90 ? '…' : '' %><% } %>
+            </td>
+          <% }) %>
+          <td><div class="rowacts">
+            <a class="btn btn-sm btn-ghost" href="/admin/r/<%= key %>/<%= r.id %>/edit">Edit</a>
+            <form method="post" action="/admin/r/<%= key %>/<%= r.id %>/delete" data-confirm="Delete this item permanently?">
+              <button class="btn btn-sm btn-danger" type="submit">Delete</button>
+            </form>
+          </div></td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+  <% } %>
+</div>
+<%- include('./layout-bottom') %>

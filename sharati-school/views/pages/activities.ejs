@@ -1,0 +1,22 @@
+<%- include('../partials/head') %>
+<%- include('../partials/nav') %>
+<main id="main">
+<%- include('../partials/pagehead', { title: 'School Activities', sub: 'Sport, arts and clubs that build confidence, teamwork and character.' }) %>
+<section>
+  <div class="wrap">
+    <div class="grid g3 reveal">
+      <% d.activities.forEach(function(a){ %>
+      <article class="card">
+        <div class="card-img"><img src="<%= a.image || '/img/placeholder.svg' %>" alt="<%= a.title %> at <%= s.short_name %>" loading="lazy"></div>
+        <div class="card-body">
+          <h3><%= a.icon %> <%= a.title %></h3>
+          <p><%= a.description %></p>
+        </div>
+      </article>
+      <% }) %>
+    </div>
+  </div>
+</section>
+<%- include('../partials/band') %>
+</main>
+<%- include('../partials/footer') %>

@@ -1,0 +1,43 @@
+<%- include('../partials/head') %>
+<%- include('../partials/nav') %>
+<main id="main">
+<%- include('../partials/pagehead', { title: 'News & Announcements', sub: 'Dates, notices and stories from around the school.' }) %>
+
+<% if (d.announcements.length) { %>
+<section style="padding-bottom:0">
+  <div class="wrap">
+    <div class="grid g2 reveal">
+      <% d.announcements.forEach(function(a){ %>
+      <div class="panel">
+        <span class="tag tag-gold">Announcement • <%= a.date %></span>
+        <h3><%= a.title %></h3>
+        <p><%= a.body %></p>
+      </div>
+      <% }) %>
+    </div>
+  </div>
+</section>
+<% } %>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head reveal"><h2>School News</h2></div>
+    <% if (!d.news.length) { %><p class="center muted">No news articles have been published yet.</p><% } %>
+    <div class="grid g3 reveal">
+      <% d.news.forEach(function(n){ %>
+      <article class="card">
+        <div class="card-img"><img src="<%= n.image || '/img/placeholder.svg' %>" alt="<%= n.title %>" loading="lazy"></div>
+        <div class="card-body">
+          <p class="news-meta"><%= n.date %></p>
+          <h3><%= n.title %></h3>
+          <p><%= n.summary %></p>
+          <a class="btn btn-ghost btn-sm spacer" style="align-self:flex-start" href="/news/<%= n.id %>">Read More</a>
+        </div>
+      </article>
+      <% }) %>
+    </div>
+  </div>
+</section>
+<%- include('../partials/band') %>
+</main>
+<%- include('../partials/footer') %>

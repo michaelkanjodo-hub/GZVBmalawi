@@ -1,0 +1,175 @@
+<%- include('../partials/head') %>
+<%- include('../partials/nav') %>
+<main id="main">
+
+<section class="hero">
+  <div class="wrap hero-in">
+    <div>
+      <span class="eyebrow">Nursery &amp; Primary • Area 51, Lilongwe</span>
+      <h1>Building Bright Futures Through Quality Education</h1>
+      <p class="lead"><%= s.tagline %></p>
+      <div class="hero-cta">
+        <a class="btn btn-accent" href="/apply">Apply Now</a>
+        <a class="btn btn-white" href="/contact">Contact Us</a>
+      </div>
+    </div>
+    <div class="hero-img">
+      <img src="/img/placeholder.svg" alt="Happy primary school pupils learning in a bright classroom at <%= s.short_name %>" width="800" height="600" fetchpriority="high">
+    </div>
+  </div>
+</section>
+
+<section class="trust">
+  <div class="wrap">
+    <div class="trust-in">
+      <% [['Qualified Teachers','Caring, trained staff for every class'],
+          ['Safe Learning Environment','Fenced, supervised school grounds'],
+          ['Quality Education','Integrated Malawi &amp; Cambridge syllabus'],
+          ['Child-Centred Learning','Small classes, attention for every child']].forEach(function(t){ %>
+        <div class="trust-item">
+          <span class="tick" aria-hidden="true">✓</span>
+          <span><strong><%- t[0] %></strong><span class="small"><%- t[1] %></span></span>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section>
+  <div class="wrap split reveal">
+    <div>
+      <span class="eyebrow">About Us</span>
+      <h2>Welcome to <%= s.short_name %></h2>
+      <p><%= s.about_intro %></p>
+      <p>From Baby Class through to the upper primary standards, our teachers know each child by name and work closely with parents so that every learner is supported, challenged and encouraged.</p>
+      <a class="btn btn-primary" href="/about">Learn More</a>
+    </div>
+    <img src="/img/placeholder.svg" alt="Nursery pupils learning through play at our Kidz Centre" loading="lazy" width="700" height="525">
+  </div>
+</section>
+
+<!-- ACADEMICS PREVIEW -->
+<section class="soft">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Academics</span>
+      <h2>Nursery &amp; Primary Education</h2>
+      <p>A structured curriculum that grows with your child — from first steps in the Kidz Centre to secondary school preparation.</p>
+    </div>
+    <div class="grid g2 reveal">
+      <article class="card">
+        <div class="card-img"><img src="/img/placeholder.svg" alt="Nursery classroom activities" loading="lazy"></div>
+        <div class="card-body">
+          <span class="tag">Nursery / Kidz Centre</span>
+          <h3>Early Years Foundation</h3>
+          <p>Early childhood development, basic literacy, numeracy, communication skills, creative activities, social development and play-based learning.</p>
+          <ul class="chips spacer">
+            <% d.classes.filter(c=>c.level==='Nursery').forEach(function(c){ %><li><%= c.name %></li><% }) %>
+          </ul>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-img"><img src="/img/placeholder.svg" alt="Primary school pupils in class" loading="lazy"></div>
+        <div class="card-body">
+          <span class="tag tag-gold">Primary School</span>
+          <h3>Standard 1 – 8</h3>
+          <p>Core subjects taught by qualified teachers with regular assessment, homework support and remedial classes where extra help is needed.</p>
+          <ul class="chips spacer">
+            <% d.subjects.filter(x=>x.level==='Primary').slice(0,6).forEach(function(x){ %><li><%= x.name %></li><% }) %>
+            <li>+ more</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+    <p class="center" style="margin-top:2rem"><a class="btn btn-ghost" href="/academics">View All Classes &amp; Subjects</a></p>
+  </div>
+</section>
+
+<!-- FACILITIES -->
+<section>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Facilities</span>
+      <h2>A School Built for Learning</h2>
+      <p>Everything a child needs to learn, play and grow safely.</p>
+    </div>
+    <div class="grid g4 reveal">
+      <% d.facilities.slice(0,8).forEach(function(f){ %>
+      <div class="card"><div class="card-body">
+        <div class="icon-badge" aria-hidden="true"><%= f.icon || '🏫' %></div>
+        <h3><%= f.title %></h3>
+        <p><%= f.description %></p>
+      </div></div>
+      <% }) %>
+    </div>
+    <p class="center" style="margin-top:2rem"><a class="btn btn-ghost" href="/facilities">Explore Our Facilities</a></p>
+  </div>
+</section>
+
+<!-- ADMISSIONS -->
+<section class="soft">
+  <div class="wrap split reveal">
+    <img src="/img/placeholder.svg" alt="Our teaching team welcoming new families" loading="lazy">
+    <div>
+      <span class="eyebrow">Admissions</span>
+      <h2>Admissions Are Open</h2>
+      <p>Joining our school is simple. Follow five clear steps and our office team will guide you the whole way.</p>
+      <div class="steps" style="margin-bottom:1.4rem">
+        <% d.steps.slice(0,3).forEach(function(st,i){ %>
+        <div class="step"><span class="num"><%= i+1 %></span><div><h3><%= st.title %></h3><p><%= st.description %></p></div></div>
+        <% }) %>
+      </div>
+      <a class="btn btn-primary" href="/admissions">See Full Admission Process</a>
+    </div>
+  </div>
+</section>
+
+<!-- ACTIVITIES -->
+<section>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">School Life</span>
+      <h2>More Than Classrooms</h2>
+      <p>Sport, music, drama, debate and cultural activities help pupils build confidence and friendship.</p>
+    </div>
+    <div class="grid g3 reveal">
+      <% d.activities.slice(0,6).forEach(function(a){ %>
+      <article class="card">
+        <div class="card-img"><img src="<%= a.image || '/img/placeholder.svg' %>" alt="<%= a.title %> at our school" loading="lazy"></div>
+        <div class="card-body"><h3><%= a.icon %> <%= a.title %></h3><p><%= a.description %></p></div>
+      </article>
+      <% }) %>
+    </div>
+    <p class="center" style="margin-top:2rem"><a class="btn btn-ghost" href="/activities">All Activities</a></p>
+  </div>
+</section>
+
+<!-- NEWS -->
+<section class="soft">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">News</span>
+      <h2>Latest News &amp; Announcements</h2>
+      <p>Keep up with dates, notices and school events.</p>
+    </div>
+    <div class="grid g3 reveal">
+      <% d.news.slice(0,3).forEach(function(n){ %>
+      <article class="card">
+        <div class="card-img"><img src="<%= n.image || '/img/placeholder.svg' %>" alt="<%= n.title %>" loading="lazy"></div>
+        <div class="card-body">
+          <p class="news-meta"><%= n.date %></p>
+          <h3><%= n.title %></h3>
+          <p><%= n.summary %></p>
+          <a class="btn btn-ghost btn-sm spacer" style="align-self:flex-start" href="/news/<%= n.id %>">Read More</a>
+        </div>
+      </article>
+      <% }) %>
+    </div>
+    <p class="center" style="margin-top:2rem"><a class="btn btn-ghost" href="/news">All News</a></p>
+  </div>
+</section>
+
+<%- include('../partials/band') %>
+</main>
+<%- include('../partials/footer') %>

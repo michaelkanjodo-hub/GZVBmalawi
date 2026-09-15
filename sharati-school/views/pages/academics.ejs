@@ -1,0 +1,74 @@
+<%- include('../partials/head') %>
+<%- include('../partials/nav') %>
+<main id="main">
+<%- include('../partials/pagehead', { title: 'Academics', sub: 'An integrated Malawi and Cambridge syllabus from Baby Class to Standard 8.' }) %>
+
+<section>
+  <div class="wrap split reveal">
+    <img src="/img/placeholder.svg" alt="Nursery pupils at the Kidz Centre" loading="lazy">
+    <div>
+      <span class="eyebrow">Nursery</span>
+      <h2>Kidz Centre — Early Years</h2>
+      <p>Our nursery programme gives young children a warm, structured introduction to school. Learning happens through play, songs, stories and hands-on activities.</p>
+      <ul class="list">
+        <% d.subjects.filter(x=>x.level==='Nursery').forEach(function(x){ %><li><%= x.name %></li><% }) %>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="soft">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Nursery Classes</span>
+      <h2>Our Early Years Classes</h2>
+    </div>
+    <div class="grid g3 reveal">
+      <% d.classes.filter(c=>c.level==='Nursery').forEach(function(c){ %>
+      <div class="card"><div class="card-body">
+        <span class="tag"><%= c.age_range %></span>
+        <h3><%= c.name %></h3>
+        <p><%= c.description %></p>
+      </div></div>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Primary School</span>
+      <h2>Standard 1 – 8</h2>
+      <p>Each standard builds on the last, with regular assessment, homework and remedial support where a pupil needs extra help.</p>
+    </div>
+    <div class="grid g4 reveal">
+      <% d.classes.filter(c=>c.level==='Primary').forEach(function(c){ %>
+      <div class="card"><div class="card-body">
+        <span class="tag tag-gold"><%= c.age_range %></span>
+        <h3><%= c.name %></h3>
+        <p><%= c.description %></p>
+      </div></div>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<section class="soft">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Curriculum</span>
+      <h2>Subjects We Teach</h2>
+      <p>Core primary subjects delivered by qualified teachers.</p>
+    </div>
+    <div class="grid g3 reveal">
+      <% d.subjects.filter(x=>x.level==='Primary').forEach(function(x){ %>
+      <div class="card"><div class="card-body"><h3>📘 <%= x.name %></h3></div></div>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/band') %>
+</main>
+<%- include('../partials/footer') %>

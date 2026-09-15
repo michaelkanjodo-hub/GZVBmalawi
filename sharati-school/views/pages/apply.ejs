@@ -1,0 +1,58 @@
+<%- include('../partials/head') %>
+<%- include('../partials/nav') %>
+<main id="main">
+<%- include('../partials/pagehead', { title: 'Apply Now', sub: 'Complete the form below and our office will contact you to arrange a visit.' }) %>
+
+<section>
+  <div class="wrap contact-grid">
+    <div class="reveal">
+      <h2>How It Works</h2>
+      <div class="steps">
+        <% d.steps.forEach(function(st,i){ %>
+        <div class="step"><span class="num"><%= i+1 %></span><div><h3><%= st.title %></h3><p><%= st.description %></p></div></div>
+        <% }) %>
+      </div>
+      <div class="panel" style="margin-top:1.5rem">
+        <h3>Documents to bring</h3>
+        <ul class="list"><% d.requirements.forEach(function(r){ %><li><%= r.text %></li><% }) %></ul>
+      </div>
+      <p style="margin-top:1.2rem"><a class="btn btn-accent" href="<%= waLink('Hello, I would like to apply for a place for my child.') %>" target="_blank" rel="noopener">Prefer WhatsApp? Message us</a></p>
+    </div>
+
+    <div class="panel reveal" id="form">
+      <h2>Application Form</h2>
+      <div id="formstatus"></div>
+      <form method="post" action="/apply" novalidate>
+        <div class="form2">
+          <div class="field"><label for="child_name">Child's Full Name <span class="req">*</span></label><input id="child_name" name="child_name" required maxlength="120"></div>
+          <div class="field"><label for="child_dob">Child's Date of Birth</label><input id="child_dob" name="child_dob" type="date"></div>
+          <div class="field full"><label for="class_applied">Class Applying For <span class="req">*</span></label>
+            <select id="class_applied" name="class_applied" required>
+              <% d.classes.forEach(function(c){ %><option value="<%= c.name %>"><%= c.level %> — <%= c.name %></option><% }) %>
+            </select>
+          </div>
+          <div class="field"><label for="parent_name">Parent / Guardian Name <span class="req">*</span></label><input id="parent_name" name="parent_name" required maxlength="120" autocomplete="name"></div>
+          <div class="field"><label for="phone2">Phone Number <span class="req">*</span></label><input id="phone2" name="phone" type="tel" required maxlength="40" autocomplete="tel"></div>
+          <div class="field full"><label for="email2">Email</label><input id="email2" name="email" type="email" maxlength="160" autocomplete="email"></div>
+          <div class="field full"><label for="previous_school">Previous School (if any)</label><input id="previous_school" name="previous_school" maxlength="160"></div>
+          <div class="field full"><label for="notes">Anything else we should know?</label><textarea id="notes" name="notes" maxlength="3000"></textarea></div>
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">Submit Application</button>
+        <p class="small muted center" style="margin-top:.8rem">Submitting this form is an enquiry, not a guarantee of a place. Our office will contact you.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+  var p = new URLSearchParams(location.search).get('status');
+  if(!p) return;
+  var box = document.getElementById('formstatus');
+  box.innerHTML = p === 'sent'
+    ? '<div class="alert alert-ok">Application received! Our office will contact you on the number you provided.</div>'
+    : '<div class="alert alert-err">Please fill in the child\'s name, your name and a phone number.</div>';
+})();
+</script>
+</main>
+<%- include('../partials/footer') %>

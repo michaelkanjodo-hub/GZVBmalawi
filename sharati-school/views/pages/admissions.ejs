@@ -1,0 +1,56 @@
+<%- include('../partials/head') %>
+<%- include('../partials/nav') %>
+<main id="main">
+<%- include('../partials/pagehead', { title: 'Admissions', sub: 'Simple steps to enrol your child at ' + s.short_name + '.' }) %>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <% if (s.admissions_open === '1') { %><span class="eyebrow">Enrolment Open</span><% } %>
+      <h2><%= s.admissions_open === '1' ? 'Admissions Are Open' : 'Admissions Information' %></h2>
+      <p>Places are available in our nursery and primary classes. Follow these five steps and our office will guide you through each one.</p>
+    </div>
+    <div class="steps reveal" style="max-width:820px;margin:0 auto">
+      <% d.steps.forEach(function(st,i){ %>
+      <div class="step"><span class="num"><%= i+1 %></span><div><h3><%= st.title %></h3><p><%= st.description %></p></div></div>
+      <% }) %>
+    </div>
+    <p class="center" style="margin-top:2.2rem">
+      <a class="btn btn-accent" href="/apply">Apply Now</a>
+      <a class="btn btn-ghost" href="<%= waLink('Hello, I would like to enquire about admissions.') %>" target="_blank" rel="noopener">Enquire on WhatsApp</a>
+    </p>
+  </div>
+</section>
+
+<section class="soft">
+  <div class="wrap grid g2 reveal">
+    <div class="panel">
+      <div class="icon-badge" aria-hidden="true">📄</div>
+      <h3>Requirements</h3>
+      <p>Please bring the following when you come to register your child:</p>
+      <ul class="list">
+        <% d.requirements.forEach(function(r){ %><li><%= r.text %></li><% }) %>
+      </ul>
+    </div>
+    <div class="panel">
+      <div class="icon-badge" aria-hidden="true">💳</div>
+      <h3>Fees &amp; Payment</h3>
+      <div class="alert alert-note small"><%= s.fees_note %></div>
+      <div class="table-scroll">
+        <table class="tbl">
+          <thead><tr><th>Class</th><th>Per Term</th><th>Notes</th></tr></thead>
+          <tbody>
+          <% d.fees.forEach(function(f){ %>
+            <tr><td><strong><%= f.class_name %></strong></td><td><%= f.term_fee %></td><td><%= f.notes %></td></tr>
+          <% }) %>
+          </tbody>
+        </table>
+      </div>
+      <p class="small spacer" style="margin-top:1rem"><a class="btn btn-ghost btn-sm" href="/contact">Ask about fees</a></p>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/band') %>
+</main>
+<%- include('../partials/footer') %>
