@@ -3,35 +3,27 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Live Streams <title>Live & Highlights — Volleyball Yathu</title> Highlights — Volleyball Yathu</title>
+<title>Live & Highlights — Volleyball Yathu</title>
+<meta name="description" content="Watch live volleyball streams, highlights replays, and go live with your own camera. Share watch links with friends.">
+<meta name="keywords" content="live stream, volleyball highlights, watch live, go live, camera stream">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css">
 <link rel="stylesheet" href="css/extras.css">
-
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8F%90%3C/text%3E%3C/svg%3E">
 <link rel="canonical" href="https://michaelkanjodo-hub.github.io/GZVBmalawi/live.html">
-<meta name="description" content="Watch live volleyball streams, highlights replays, and go live with your own camera. Share watch links with friends.">
-<meta name="keywords" content="live stream, volleyball highlights, watch live, go live, camera stream">
-<meta property="og:title" content="Live Streams <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Live Streams <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://michaelkanjodo-hub.github.io/GZVBmalawi/"},{"@type":"ListItem","position":2,"name":"Live Streams </head> Highlights","item":"https://michaelkanjodo-hub.github.io/GZVBmalawi/live.html"}]}</script>
-</head> Highlights — Volleyball Yathu">
-<meta name="twitter:description" content="Watch live volleyball streams, highlights replays, and go live with your own camera. Share watch links with friends.">
-<meta name="twitter:image" content="https://michaelkanjodo-hub.github.io/GZVBmalawi/og-image.html">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://michaelkanjodo-hub.github.io/GZVBmalawi/"},{"@type":"ListItem","position":2,"name":"Live Streams </head> Highlights","item":"https://michaelkanjodo-hub.github.io/GZVBmalawi/live.html"}]}</script>
-</head> Highlights — Volleyball Yathu">
+<meta property="og:title" content="Live & Highlights — Volleyball Yathu">
 <meta property="og:description" content="Watch live volleyball streams, highlights replays, and go live with your own camera. Share watch links with friends.">
 <meta property="og:image" content="https://michaelkanjodo-hub.github.io/GZVBmalawi/og-image.html">
 <meta property="og:url" content="https://michaelkanjodo-hub.github.io/GZVBmalawi/live.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Volleyball Yathu">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Live Streams <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://michaelkanjodo-hub.github.io/GZVBmalawi/"},{"@type":"ListItem","position":2,"name":"Live Streams </head> Highlights","item":"https://michaelkanjodo-hub.github.io/GZVBmalawi/live.html"}]}</script>
-</head> Highlights — Volleyball Yathu">
+<meta name="twitter:title" content="Live & Highlights — Volleyball Yathu">
 <meta name="twitter:description" content="Watch live volleyball streams, highlights replays, and go live with your own camera. Share watch links with friends.">
 <meta name="twitter:image" content="https://michaelkanjodo-hub.github.io/GZVBmalawi/og-image.html">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://michaelkanjodo-hub.github.io/GZVBmalawi/"},{"@type":"ListItem","position":2,"name":"Live Streams </head> Highlights","item":"https://michaelkanjodo-hub.github.io/GZVBmalawi/live.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://michaelkanjodo-hub.github.io/GZVBmalawi/"},{"@type":"ListItem","position":2,"name":"Live & Highlights","item":"https://michaelkanjodo-hub.github.io/GZVBmalawi/live.html"}]}</script>
 </head>
 <body>
 
@@ -80,6 +72,16 @@
               </div>
             </div>
           </div>
+
+          <!-- Viewer troubleshooting (hidden until needed) -->
+          <div class="card" id="viewer-help" style="margin-top:1rem; display:none;">
+            <h4>Having trouble watching?</h4>
+            <ul class="muted" style="font-size:.9rem; margin:.5rem 0 0 1.1rem;">
+              <li>Use Chrome or Edge on Android, Safari on iPhone.</li>
+              <li>Ask the broadcaster to send a fresh link.</li>
+              <li>Make sure both of you have good data/Wi-Fi.</li>
+            </ul>
+          </div>
         </div>
 
         <div>
@@ -95,7 +97,7 @@
           <div class="card" style="margin-top:1rem;">
             <h3>💬 Live Chat</h3>
             <p class="muted" style="font-size:0.9rem;">Join the conversation with other fans using the floating chat button.</p>
-            <button class="btn btn-primary btn-sm" onclick="document.querySelector('.chat-fab').click()" style="margin-top:0.5rem;">Open Chat →</button>
+            <button class="btn btn-primary btn-sm" onclick="document.querySelector('.chat-fab')?.click()" style="margin-top:0.5rem;">Open Chat →</button>
           </div>
 
           <div class="card" style="margin-top:1rem;">
@@ -158,7 +160,7 @@ renderSchedule();
 function renderPastBroadcasts() {
   const el = document.getElementById('past-broadcasts');
   const completed = APP.data.matches.filter(m => m.status === 'completed');
-  if (!completed.length) { return; }
+  if (!completed.length) return;
   el.innerHTML = '<ul style="list-style:none; margin-top:0.5rem;">' + completed.map(m => `
     <li style="padding:0.5rem 0; border-bottom:1px solid rgba(255,255,255,0.05);">
       ▶ <strong>${APP.escapeHtml(m.homeTeam)} ${m.score?.home || 0}-${m.score?.away || 0} ${APP.escapeHtml(m.awayTeam)}</strong>
@@ -168,10 +170,12 @@ function renderPastBroadcasts() {
 }
 renderPastBroadcasts();
 
-// ====== MAIN PLAYER ======
+// ====== PLAYER HELPERS ======
 function clearPlayer() {
   const p = document.getElementById('main-player');
   p.querySelectorAll('iframe').forEach(f => f.remove());
+  const v = document.getElementById('peer-watch-video');
+  if (v) v.remove();
 }
 function setLiveMode(match) {
   document.getElementById('stream-badge').innerHTML = '<span class="live-dot"></span> ON AIR';
@@ -189,14 +193,13 @@ function setLiveMode(match) {
   document.getElementById('live-status').style.display = 'block';
   document.getElementById('stat-scorer').textContent = '— (no stats yet)';
   document.getElementById('stat-server').textContent = '— (no stats yet)';
-  // If the match has a streamUrl embedded, use it
   if (match.streamUrl) {
     clearPlayer();
     const iframe = document.createElement('iframe');
     iframe.src = match.streamUrl;
     iframe.allow = 'autoplay; encrypted-media; picture-in-picture';
     iframe.allowFullscreen = true;
-    iframe.style.cssText = 'position:absolute; inset:0; width:100%; height:100%; border:0;';
+    iframe.style.cssText = 'position:absolute; inset:0; width:100%; height:100%; border:0; z-index:3;';
     document.getElementById('main-player').appendChild(iframe);
     document.getElementById('player-placeholder').style.display = 'none';
   }
@@ -241,7 +244,7 @@ function enterReelMode() {
   startAutoplay();
 }
 
-// ====== AUTOPLAY (rotates through highlights every 45s) ======
+// ====== AUTOPLAY ======
 function startAutoplay() {
   clearInterval(autoplayTimer);
   if (!autoplay) return;
@@ -262,7 +265,6 @@ document.getElementById('autoplay-toggle').addEventListener('click', e => {
 // ====== HIGHLIGHTS GRID ======
 function renderHighlightsGrid() {
   const grid = document.getElementById('highlights-grid');
-  // Combine user highlights + public
   const user = APP.data.highlights.map(h => ({
     id: h.id, title: h.title, sub: h.player || '—', videoId: h.videoId, source: 'user'
   }));
@@ -271,12 +273,12 @@ function renderHighlightsGrid() {
   }));
   const all = [...user, ...pub];
   if (!all.length) {
-    grid.innerHTML = '<p class="muted text-center" style="grid-column: 1 / -1; padding:2rem;">No highlights yet.</p>';
+    grid.innerHTML = '<p class="muted text-center" style="grid-column: 1/-1; padding:2rem;">No highlights yet.</p>';
     return;
   }
   grid.innerHTML = all.map(h => `
     <div class="highlight-card" onclick="window._playCard('${h.videoId || ''}','${APP.escapeHtml(h.title).replace(/'/g, "&#39;")}',${h.idx ?? -1})">
-      <img class="highlight-thumb-img" src="${APP.thumbUrl(h.videoId)}" alt="" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;" onerror="this.style.display='none'">
+      <img class="highlight-thumb-img" src="${APP.thumbUrl(h.videoId)}" alt="${APP.escapeHtml(h.title)} thumbnail" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;" onerror="this.style.display='none'">
       <div class="highlight-thumb" style="background:transparent;"></div>
       <div class="play-btn">▶</div>
       <div class="highlight-info">
@@ -292,60 +294,66 @@ window._playCard = (videoId, title, idx) => {
   document.getElementById('main-player').scrollIntoView({ behavior: 'smooth', block: 'start' });
 };
 
-// ====== INIT ======
+// ====== LIVE ROOMS STRIP ======
 function renderLiveRoomsStrip() {
   const wrap = document.getElementById('live-rooms-strip');
+  if (!wrap) return;
   const active = LIVE.getActiveRooms();
   if (!active.length) { wrap.innerHTML = ''; return; }
   wrap.innerHTML = `
-    <div class="alert alert-danger" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.5rem;">
+    <div class="alert alert-danger" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.6rem; border:2px solid var(--c-danger);">
       <div>
         <strong>📡 ${active.length} live stream${active.length === 1 ? '' : 's'} right now</strong>
-        <p class="muted" style="font-size:0.85rem; margin:0;">
-          ${active.map(r => `<span>• ${APP.escapeHtml(r.title)} (${APP.escapeHtml(r.host)})</span>`).join(' ')}
+        <p class="muted" style="font-size:0.85rem; margin:.15rem 0 0;">
+          ${active.map(r => `<span>• ${APP.escapeHtml(r.title)} <span style="opacity:.7">(${APP.escapeHtml(r.host)} • ${r.viewers ? r.viewers + ' watching' : 'live'})</span></span>`).join(' ')}
         </p>
       </div>
       <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
-        ${active.map(r => `<a class="btn btn-sm btn-primary" href="?room=${r.id}">▶ Watch "${APP.escapeHtml(r.title)}"</a>`).join('')}
+        ${active.map(r => {
+          const href = r.peerId ? `live.html?peer=${encodeURIComponent(r.peerId)}&room=${r.id}` : `live.html?room=${r.id}`;
+          return `<a class="btn btn-sm btn-primary" href="${href}">▶ Watch "${APP.escapeHtml(r.title)}"</a>`;
+        }).join('')}
       </div>
     </div>
   `;
 }
 
+// ====== INIT ======
 function init() {
   renderLiveRoomsStrip();
   LIVE.listenToRooms(renderLiveRoomsStrip);
 
-  // 1) ?peer=ID or ?room=ID → join that live room
   const params = new URLSearchParams(location.search);
   const peerId = params.get('peer');
   const roomId = params.get('room');
+
+  // 1) Peer / room link → join
   if (peerId || roomId) {
-    const room = LIVE.rooms.find(r => (peerId && r.peerId === peerId) || (r.id === roomId && r.active));
+    const room = LIVE.rooms.find(r => (peerId && r.peerId === peerId) || (roomId && r.id === roomId));
+    // external embed links work even if not found via peer
     if (room && room.type === 'external' && room.externalUrl) {
       playExternal(room.externalUrl, room.title, room.service);
       return;
     }
     const pid = peerId || room?.peerId;
-    if (pid) {
-      joinPeerStream(pid, room);
-      return;
-    }
+    if (pid) { joinPeerStream(pid, room); return; }
     if (room) { showP2PJoinPanel(room); return; }
+    // if peer id given but no room yet (supabase delay), still try peer
+    if (peerId) { joinPeerStream(peerId, null); return; }
   }
 
-  // 2) Is there a real match live? Show it
+  // 2) Match marked live in Matches page?
   const live = APP.data.matches.find(m => m.status === 'live');
   if (live) { setLiveMode(live); return; }
 
-  // 3) ?v= → specific highlight
+  // 3) ?v= highlight
   const requested = params.get('v');
   if (requested) {
     const found = APP.publicHighlights.find(p => p.videoId === requested);
     if (found) { playHighlight(found.videoId, found.title, APP.publicHighlights.indexOf(found)); return; }
   }
 
-  // 4) Default to reel mode
+  // 4) Default reel
   enterReelMode();
 }
 
@@ -354,8 +362,9 @@ function playExternal(url, title, service) {
   clearPlayer();
   const iframe = document.createElement('iframe');
   iframe.src = embed;
-  iframe.allow = 'autoplay; encrypted-media; picture-in-picture';
+  iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
   iframe.allowFullscreen = true;
+  iframe.referrerPolicy = 'no-referrer-when-downgrade';
   iframe.style.cssText = 'position:absolute; inset:0; width:100%; height:100%; border:0; z-index:3;';
   document.getElementById('main-player').appendChild(iframe);
   document.getElementById('player-placeholder').style.display = 'none';
@@ -365,7 +374,6 @@ function playExternal(url, title, service) {
   document.getElementById('stream-badge').innerHTML = '<span class="live-dot"></span> ON AIR';
   document.getElementById('stream-badge').style.background = 'var(--c-danger)';
   document.getElementById('stream-title').textContent = title;
-  document.getElementById('live-status').style.display = 'none';
   clearInterval(autoplayTimer);
 }
 
@@ -373,54 +381,75 @@ async function joinPeerStream(peerId, room) {
   const player = document.getElementById('main-player');
   clearPlayer();
   document.getElementById('player-placeholder').style.display = 'none';
+  document.getElementById('viewer-help').style.display = 'none';
   let video = document.getElementById('peer-watch-video');
   if (!video) {
     video = document.createElement('video');
     video.id = 'peer-watch-video';
-    video.className = 'video-preview';
     video.autoplay = true;
     video.playsInline = true;
     video.controls = true;
+    video.muted = true; // start muted to allow autoplay, then unmute on stream
     video.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000;z-index:2';
     player.appendChild(video);
   }
-  document.getElementById('player-overlay').style.display = 'flex';
-  document.getElementById('overlay-title').textContent = room?.title || 'Live camera';
+  const overlay = document.getElementById('player-overlay');
+  overlay.style.display = 'flex';
+  document.getElementById('overlay-title').textContent = room ? room.title : 'Live camera';
   document.getElementById('overlay-counter').textContent = 'Connecting…';
   document.getElementById('stream-badge').innerHTML = '<span class="live-dot"></span> ON AIR';
   document.getElementById('stream-badge').style.background = 'var(--c-danger)';
-  document.getElementById('stream-title').textContent = room?.title || 'Live';
-  
+  document.getElementById('stream-title').textContent = room ? room.title : 'Live';
+  clearInterval(autoplayTimer);
+
+  // show connecting state for at least 1.5s
+  const startAt = Date.now();
   try {
-    console.log('[LIVE] Attempting to join peer stream:', peerId);
     await LIVE.watchPeer(peerId, video);
+    const elapsed = Date.now() - startAt;
+    if (elapsed < 400) await new Promise(r => setTimeout(r, 400));
     document.getElementById('overlay-counter').textContent = '● LIVE';
-    console.log('[LIVE] Successfully connected to stream');
+    // add unmute button if still muted
+    if (video.muted) {
+      const unmute = document.createElement('button');
+      unmute.textContent = '🔊 Tap to unmute';
+      unmute.className = 'btn btn-sm btn-accent';
+      unmute.style.cssText = 'position:absolute; bottom:60px; left:50%; transform:translateX(-50%); z-index:4;';
+      unmute.onclick = () => { video.muted = false; video.play().catch(()=>{}); unmute.remove(); };
+      player.appendChild(unmute);
+      video.addEventListener('volumechange', () => { if (!video.muted) unmute.remove(); }, { once: true });
+    }
   } catch (e) {
-    console.error('[LIVE] Failed to join stream:', e);
+    console.error('[LIVE] join failed', e);
     document.getElementById('player-placeholder').style.display = 'flex';
     document.getElementById('player-placeholder').innerHTML = `
-      <div class="icon">📡</div>
-      <h3 style="color:white">Could not join stream</h3>
-      <p>${APP.escapeHtml(e.message || 'The broadcaster may have ended the stream or there is a connection issue.')}</p>
-      <p class="muted" style="font-size:0.85rem; margin-top:1rem;">Try refreshing the page or ask the broadcaster for a new link.</p>
-      <button class="btn btn-primary" style="margin-top:1rem;" onclick="location.reload()">🔄 Try Again</button>
+      <div style="padding:2rem; max-width:520px;">
+        <div class="icon">📡</div>
+        <h3 style="color:white">Could not join stream</h3>
+        <p class="muted" style="font-size:.95rem; margin-top:.5rem;">${APP.escapeHtml(e.message || 'The broadcaster may have ended the stream.')}</p>
+        <div style="display:flex; gap:.5rem; justify-content:center; flex-wrap:wrap; margin-top:1rem;">
+          <button class="btn btn-primary" onclick="location.reload()">🔄 Try again</button>
+          <button class="btn btn-ghost" onclick="LIVE.openStreamModal()">📡 Go Live yourself</button>
+        </div>
+        <p class="muted" style="font-size:.82rem; margin-top:1rem;">Tip: ask the host to tap “Copy link” again and send you the fresh watch link.</p>
+      </div>
     `;
+    document.getElementById('player-overlay').style.display = 'none';
     if (video) video.remove();
+    document.getElementById('viewer-help').style.display = 'block';
   }
 }
 
 function showP2PJoinPanel(room) {
-  const player = document.getElementById('main-player');
   clearPlayer();
   document.getElementById('player-placeholder').style.display = 'flex';
   document.getElementById('player-placeholder').innerHTML = `
-    <div style="padding:2rem; max-width:500px;">
+    <div style="padding:2rem; max-width:520px;">
       <div class="icon">📡</div>
       <h3 style="color:white;">${APP.escapeHtml(room.title)}</h3>
       <p>Hosted by ${APP.escapeHtml(room.host)} • Started ${APP.fmtTime(room.startedAt)}</p>
-      <p class="muted" style="font-size:0.9rem; margin-top:1rem;">This is a peer-to-peer stream. To watch, you need the share code from the broadcaster.</p>
-      <button class="btn btn-primary" style="margin-top:1rem;" onclick="LIVE.openStreamModal('p2p'); setTimeout(()=>{const i=document.getElementById('offer-input'); if(i) i.scrollIntoView({block:'center'});}, 100)">📥 Join Stream</button>
+      <p class="muted" style="font-size:.9rem; margin-top:.6rem;">This stream is live. Tap Watch to connect.</p>
+      <button class="btn btn-primary" style="margin-top:1rem;" onclick="location.href='${room.peerId ? `live.html?peer=${encodeURIComponent(room.peerId)}&room=${room.id}` : `live.html?room=${room.id}`}">▶ Watch now</button>
     </div>
   `;
   document.getElementById('stream-badge').innerHTML = '● P2P LIVE';
@@ -432,14 +461,17 @@ function showP2PJoinPanel(room) {
 renderHighlightsGrid();
 init();
 
-// Re-check for live status every 30s
+// Keep strip fresh & check for new live matches every 30s
 setInterval(() => {
   const live = APP.data.matches.find(m => m.status === 'live');
-  const badge = document.getElementById('stream-badge').textContent;
-  if (live && !badge.includes('ON AIR')) setLiveMode(live);
-  if (!live && badge.includes('ON AIR')) enterReelMode();
+  const badgeText = document.getElementById('stream-badge').textContent || '';
+  if (live && !badgeText.includes('ON AIR') && !badgeText.includes('LIVE') && !badgeText.includes('NOW PLAYING')) setLiveMode(live);
   renderLiveRoomsStrip();
 }, 30000);
+
+// Re-render strip when SYNC pulls new rooms
+window.addEventListener('gzvm:refresh', renderLiveRoomsStrip);
+window.addEventListener('gzvm:sync', renderLiveRoomsStrip);
 </script>
 </body>
 </html>
